@@ -7,9 +7,11 @@ const CH = ["id","code","created_at","kind","audience","anonymous","sender_name"
 const SC = ["id","full_name","username","role","active","new_pass","salt","hash"];
 const GH = ["id","name","audience","sla_days"];
 const EH = ["case_id","at","actor","action","note"];
-const ALERT_GROUPS = ["hs_baoluc","hs_tamly","hs_antoan"];
+const ALERT_GROUPS = ["hs_baoluc","hs_tamly","hs_antoan","hs_mang"];
+const MORE = [["hs_mang","An toàn trên không gian mạng","Học sinh",2],["hs_hoatdong","Hoạt động Đoàn, Đội, câu lạc bộ","Học sinh",7],["hs_chinhsach","Chế độ chính sách, hoàn cảnh khó khăn","Học sinh",7],["hs_csvc","Lớp học, nhà vệ sinh, nước uống","Học sinh",7],["ph_thuchi","Các khoản thu, chi","Cha mẹ học sinh",7],["ph_antoan","An toàn, đưa đón học sinh","Cha mẹ học sinh",3],["ph_ungxu","Ứng xử của cán bộ, giáo viên, nhân viên","Cha mẹ học sinh",5],["ph_thutuc","Thủ tục học vụ, chuyển trường, hồ sơ","Cha mẹ học sinh",5],["vc_chedo","Chế độ, chính sách, phúc lợi","Viên chức, người lao động",10],["vc_chuyenmon","Phân công chuyên môn, thời khóa biểu","Viên chức, người lao động",7],["vc_thidua","Thi đua, khen thưởng","Viên chức, người lao động",10],["vc_cds","Công nghệ thông tin, chuyển đổi số","Viên chức, người lao động",10],["vc_danchu","Thực hiện dân chủ, công khai","Viên chức, người lao động",10],["nd_moitruong","Vệ sinh môi trường quanh trường","Người dân",7],["khen","Khen ngợi người tốt, việc tốt","Chung",10],["hoidap","Hỏi đáp, cung cấp thông tin","Chung",5]];
+function boSungNhom() { const g = sh_(SH.groups, GH), have = rows_(SH.groups, GH).map(x => x.id); MORE.filter(r => have.indexOf(r[0]) < 0).forEach(r => g.appendRow(r)); }
 
-function onOpen() { SpreadsheetApp.getUi().createMenu("Kênh phản hồi").addItem("1. Cài đặt lần đầu","setup").addItem("2. Áp dụng mật khẩu mới","apDungMatKhau").addItem("Sao lưu ngay","saoLuu").addToUi(); }
+function onOpen() { SpreadsheetApp.getUi().createMenu("Kênh phản hồi").addItem("1. Cài đặt lần đầu","setup").addItem("2. Áp dụng mật khẩu mới","apDungMatKhau").addItem("3. Bổ sung nhóm nội dung","boSungNhom").addItem("Sao lưu ngay","saoLuu").addToUi(); }
 function sh_(n, head) { const ss = SpreadsheetApp.getActiveSpreadsheet(); let s = ss.getSheetByName(n) || ss.insertSheet(n);
   if (s.getLastRow() === 0 && head) { s.appendRow(head); s.getRange(1,1,1,head.length).setFontWeight("bold").setBackground("#0f3d91").setFontColor("#ffffff"); s.setFrozenRows(1); } return s; }
 function rows_(n, head) { const v = sh_(n, head).getDataRange().getValues(); return v.slice(1).map((r,i) => { const o = { _row: i + 2 }; head.forEach((h,j) => o[h] = r[j]); return o; }); }
@@ -26,6 +28,7 @@ function setup() {
   if (st.getLastRow() === 1) st.appendRow(["","Hiệu trưởng","hieutruong","admin",true,"","",""]);
   st.getRange("D2:D100").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(["admin","leader","handler"], true).build());
   st.getRange("E2:E100").insertCheckboxes();
+  boSungNhom();
   folder_(CFG.FOLDER); folder_(CFG.BACKUP);
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger("saoLuu").timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(2).create();
@@ -63,6 +66,8 @@ function doPost(e) {
     if (a === "groups") return out_({ ok: true, groups: rows_(SH.groups, GH).map(g => ({ id: g.id, name: g.name, audience: g.audience, sla_days: g.sla_days })) });
     if (a === "submit") return out_(lock_(() => submit_(d.p || {})));
     if (a === "lookup") return out_(lookup_(d.code));
+    if (a === "otp") return out_(lock_(() => otp_(d.email)));
+    if (a === "mine") return out_(lock_(() => mine_(d.email, d.otp)));
     if (a === "login") return out_(login_(d.u, d.p));
     const u = auth_(d.tk); if (!u) return out_({ ok: false, msg: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." });
     if (a === "me") return out_({ ok: true, me: { full_name: u.full_name, role: u.role } });
@@ -74,6 +79,28 @@ function doPost(e) {
   } catch (err) { return out_({ ok: false, msg: "Lỗi hệ thống, vui lòng thử lại." }); }
   return out_({ ok: false });
 }
+const em_ = v => String(v || "").trim().toLowerCase();
+const mail_ = (to, sub, body) => { try { MailApp.sendEmail(to, sub, body + "\n\nTrường TH&THCS Vĩnh Gia 2\n(Thư tự động, vui lòng không trả lời.)", { name: "Kênh phản hồi Vĩnh Gia 2" }); return true; } catch (e) { return false; } };
+function otp_(email) {
+  const m = em_(email), c = CacheService.getScriptCache();
+  if (m.length > 120 || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(m)) return { ok: false, msg: "Email chưa hợp lệ." };
+  const all = Number(c.get("oa") || 0), one = Number(c.get("on_" + m) || 0);
+  if (c.get("ow_" + m) || one >= 5 || all >= 30) return { ok: false, msg: "Bạn hoặc hệ thống đã yêu cầu quá nhiều mã. Vui lòng thử lại sau." };
+  const code = String(parseInt(Utilities.getUuid().slice(0, 8), 16) % 1000000).padStart(6, "0");
+  if (!mail_(m, "Mã xác thực (OTP): " + code, "Mã OTP của bạn là " + code + ", hiệu lực 10 phút. Nếu bạn không yêu cầu, hãy bỏ qua thư này.")) return { ok: false, msg: "Chưa gửi được email, vui lòng thử lại sau." };
+  c.put("o_" + m, code, 600); c.remove("ox_" + m); c.put("ow_" + m, "1", 60); c.put("on_" + m, String(one + 1), 3600); c.put("oa", String(all + 1), 600);
+  return { ok: true };
+}
+function checkOtp_(m, otp) {
+  const c = CacheService.getScriptCache(), code = c.get("o_" + m), n = Number(c.get("ox_" + m) || 0);
+  if (!code || n >= 5) return false;
+  if (code !== String(otp || "").trim()) { c.put("ox_" + m, String(n + 1), 600); return false; }
+  c.remove("o_" + m); return true;
+}
+function mine_(email, otp) {
+  const m = em_(email); if (!m || !checkOtp_(m, otp)) return { ok: false, msg: "Mã OTP không đúng hoặc đã hết hạn." };
+  return { ok: true, list: rows_(SH.cases, CH).filter(c => em_(c.email) === m).map(c => ({ code: c.code, title: c.title, status: c.status })).reverse() };
+}
 function submit_(p) {
   if (p.hp) return { ok: true, code: "PH-0000" };
   const title = String(p.title || "").trim(), content = String(p.content || "").trim();
@@ -84,17 +111,20 @@ function submit_(p) {
   const lv = ["Bình thường","Cần sớm","Khẩn cấp"].indexOf(p.level) >= 0 ? p.level : "Bình thường";
   const al = lv === "Khẩn cấp" || ALERT_GROUPS.indexOf(g.id) >= 0, an = p.anonymous !== false, s = sh_(SH.cases, CH);
   const code = "PH-" + new Date().getFullYear() + "-" + String(s.getLastRow()).padStart(4, "0") + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const mail = em_(p.email);
+  if (mail && !checkOtp_(mail, p.otp)) return { ok: false, msg: "Mã OTP không đúng hoặc đã hết hạn." };
   const ids = []; (p.images || []).slice(0, 3).forEach((b, k) => { if (typeof b !== "string" || b.length > 2800000) return;
     const bytes = Utilities.base64Decode(b); if (!(bytes[0] === -1 && bytes[1] === -40)) return;      // chỉ nhận JPEG
     ids.push(folder_(CFG.FOLDER).createFile(Utilities.newBlob(bytes, "image/jpeg", code + "-" + (k + 1) + ".jpg")).getId()); });
   const now = new Date(), due = new Date(now.getTime() + (al ? 2 : Number(g.sla_days) || 7) * 864e5);
   const row = { id: Utilities.getUuid(), code, created_at: now, kind: safe_(p.kind, 30), audience: safe_(p.audience, 40), anonymous: an,
-    sender_name: an ? "" : safe_(p.name, 100), phone: an ? "" : safe_(p.phone, 20), email: an ? "" : safe_(p.email, 120), unit: an ? "" : safe_(p.unit, 100),
+    sender_name: an ? "" : safe_(p.name, 100), phone: an ? "" : safe_(p.phone, 20), email: safe_(mail, 120), unit: an ? "" : safe_(p.unit, 100),
     group_id: g.id, title: safe_(title, 200), content: safe_(content, 5000), place_time: safe_(p.place_time, 200), level: lv, alert: al, status: ST[0],
     assignee: "", due_at: due, result: "", published: false, images: JSON.stringify(ids), updated_at: now };
   s.appendRow(CH.map(k => row[k]));
   event_(row.id, "Hệ thống", "Đã tiếp nhận", al ? "Nội dung cần xử lý ngay (cảnh báo tự động)" : "");
   try { MailApp.sendEmail(CFG.NOTIFY_EMAIL, (al ? "[KHẨN CẤP] " : "") + "Phản hồi mới " + code, "Mã: " + code + "\nNhóm: " + g.name + "\nMức độ: " + lv + "\nẨn danh: " + (an ? "Có" : "Không") + "\n\nĐăng nhập kênh phản hồi để xử lý."); } catch (x) {}
+  if (mail) mail_(mail, "Đã tiếp nhận phản hồi " + code, "Nhà trường đã tiếp nhận ý kiến của bạn.\nMã tra cứu: " + code);
   return { ok: true, code };
 }
 function lookup_(code) {
@@ -115,7 +145,7 @@ function auth_(tk) { if (!tk) return null; const id = CacheService.getScriptCach
   const s = rows_(SH.staff, SC).find(x => x.id === id && on_(x.active)); return s ? { id: s.id, full_name: s.full_name, role: s.role } : null; }
 const vis_ = (u, c) => u.role !== "handler" || c.assignee === u.id;
 function pub_(c) { const o = {}; CH.forEach(k => { const v = c[k]; o[k] = v instanceof Date ? v.toISOString() : v; });
-  o.anonymous = on_(c.anonymous); o.alert = on_(c.alert); o.published = on_(c.published); o.images = JSON.parse(c.images || "[]"); return o; }
+  o.anonymous = on_(c.anonymous); o.alert = on_(c.alert); o.published = on_(c.published); if (o.anonymous) o.email = ""; o.images = JSON.parse(c.images || "[]"); return o; }
 function list_(u) { return { ok: true, cases: rows_(SH.cases, CH).filter(c => vis_(u, c)).map(pub_).reverse(),
   staff: rows_(SH.staff, SC).filter(s => s.id && on_(s.active)).map(s => ({ id: s.id, full_name: s.full_name, role: s.role })) }; }
 function event_(id, actor, action, note) { sh_(SH.ev, EH).appendRow([id, new Date(), actor, safe_(action, 200), safe_(note, 1000)]); }
@@ -136,5 +166,11 @@ function update_(u, id, p) {
   if ("result" in p) { set("result", safe_(p.result, 5000)); if (!adm) set("published", false); }
   if (adm && "published" in p) set("published", !!p.published);
   set("updated_at", new Date()); event_(id, u.full_name, p.action || "Cập nhật", p.note);
+  const res = "result" in p ? String(p.result) : String(c.result);
+  const moi = adm && p.published && res && (!on_(c.published) || safe_(res, 5000) !== c.result);
+  if (c.email && (moi || (ns !== c.status && (ns === ST[4] || ns === ST[7])))) {
+    const ok = mail_(c.email, "Cập nhật phản hồi " + c.code, "Mã: " + c.code + "\nTình trạng: " + ns + (moi ? "\n\nKết quả giải quyết:\n" + res : "") + (ns === ST[4] ? "\n\nVui lòng gửi thêm một phản hồi mới, ghi kèm mã trên." : ""));
+    event_(id, "Hệ thống", ok ? "Đã gửi email cho người gửi" : "Gửi email chưa thành công", "");
+  }
   return { ok: true };
 }

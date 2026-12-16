@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kênh phản hồi – Trường TH&THCS Vĩnh Gia 2</title><meta name="theme-color" content="#0f3d91"><link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--b:#0f3d91;--t:#0e8f8f;--y:#f4b400;--bg:#f3f7fb;--ink:#14263b;--mu:#5c6c80;--ln:#d8e1ea;--r:#c62828;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -37,6 +38,18 @@ form .btn{width:100%}.er{color:var(--r);font-size:14px;min-height:20px;margin:8p
 footer{text-align:center;color:var(--mu);font-size:12.5px;padding:20px 16px 40px}
 @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}.cd:first-child{grid-column:auto}.hero h1{font-size:30px}}
 @media print{.top,.tabs,.noprint,footer{display:none!important}body{background:#fff}}
+/* giao diện mới theo màu logo */
+:root{--b:#123f8c;--t:#2f7d3a;--y:#eab42f;--red:#c8202f;--bg:#f4f7fc}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif}.w{max-width:1040px}
+.top{background:#fff;color:var(--b);border-bottom:5px solid var(--y);padding:12px 20px;flex-wrap:wrap}
+.brand{gap:14px}.brand img{width:72px;height:72px}.brand b{font-size:clamp(19px,3.4vw,30px);font-weight:800;line-height:1.2}.brand small{font-size:clamp(12px,1.8vw,15px);color:var(--red);font-weight:600;opacity:1}
+.top nav a{padding:9px 16px;border-radius:99px;border:2px solid var(--b)}.top nav a:last-child{background:var(--b);color:#fff}
+.hero{background:var(--b);text-align:left;padding:34px 20px}.hero>div{max-width:1000px;margin:auto}.hero h1{font-size:clamp(24px,4vw,38px);margin:0 0 8px}.hero p{margin:0;max-width:60ch}
+.hero .go{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.hero .btn{margin:0;display:inline-block}
+.cards{margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.cd,.cd:first-child{grid-column:auto;text-align:left;border-top:0;border-left:6px solid var(--c);box-shadow:none;display:flex;gap:12px;align-items:center}.cd span{font-size:30px}.cd b{font-size:16px}.cd small{display:block;color:var(--mu)}.cd:hover{border-color:var(--c);background:#fbfdff;box-shadow:0 8px 20px #123f8c22}
+.otp{display:flex;gap:8px}.otp .btn{width:auto;white-space:nowrap}
+footer{background:#0c2a60;color:#dbe6fb;margin-top:30px;padding:22px 16px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y)}
 </style></head><body>
 <div id="app"></div><div id="md" hidden></div>
 <script src="config.js"></script>
@@ -48,26 +61,27 @@ const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const D=d=>d?new Date(d).toLocaleDateString("vi-VN"):"",DT=d=>d?new Date(d).toLocaleString("vi-VN"):"";
 const ST=["Đã tiếp nhận","Đang phân loại","Đã chuyển phụ trách","Đang xử lý","Chờ bổ sung thông tin","Đã có kết quả phản hồi","Đã hoàn thành","Không thuộc thẩm quyền"];
 const AUD=["Viên chức, người lao động","Học sinh","Cha mẹ học sinh","Người dân","Khác"];
-const KIND={phananh:"Phản ánh, kiến nghị",gopy:"Góp ý, đề xuất",hotro:"Đăng ký hỗ trợ"};
+const KIND={khen:"Khen ngợi, biểu dương",hoidap:"Hỏi đáp, đề nghị cung cấp thông tin",phananh:"Phản ánh, kiến nghị",gopy:"Góp ý, đề xuất",hotro:"Đăng ký hỗ trợ"};
 let groups=[],me=null,cases=[],staff=[],tab="dash",F={};
 const done=s=>s===ST[6]||s===ST[7],over=c=>c.due_at&&!done(c.status)&&new Date(c.due_at)<new Date();
 const gname=id=>(groups.find(g=>g.id===id)||{}).name||"",sname=id=>(staff.find(s=>s.id===id)||{}).full_name||"Chưa phân công";
 const tags=c=>(c.alert?'<span class="tg r">Khẩn</span>':"")+(over(c)?'<span class="tg o">Quá hạn</span>':"");
 const bars=m=>{const k=Object.entries(m).sort((a,b)=>b[1]-a[1]),x=Math.max(1,...k.map(v=>v[1]));return k.length?k.map(([a,b])=>`<div class="br"><span>${E(a)}</span><i style="width:${b/x*100}%"></i><b>${b}</b></div>`).join(""):'<p class="mu">Chưa có dữ liệu</p>'};
 const cnt=(l,f)=>l.reduce((m,c)=>{const v=f(c);m[v]=(m[v]||0)+1;return m},{});
-const bar=()=>`<header class="top"><a href="#home" class="brand"><img src="logo.jpg" alt="Logo"><span><b>TRƯỜNG TH&amp;THCS VĨNH GIA 2</b><small>Kênh phản hồi và tiếp nhận thông tin</small></span></a><nav><a href="#track">Theo dõi</a><a href="#staff">Cán bộ</a></nav></header>`;
-const foot=()=>`<footer>Trường TH&amp;THCS Vĩnh Gia 2 · An Giang<br>Thông tin được bảo mật và chỉ dùng để xử lý phản hồi. Ứng dụng không thay thế kênh khẩn cấp: nếu có nguy hiểm tức thời, hãy gọi 113 hoặc 115; trẻ em cần bảo vệ gọi 111.</footer>`;
+const bar=()=>`<header class="top"><a href="#home" class="brand"><img src="logo.jpg" alt="Logo trường"><span><b>KÊNH TIẾP NHẬN VÀ PHẢN HỒI THÔNG TIN</b><small>Trường TH&amp;THCS Vĩnh Gia 2, An Giang</small></span></a><nav><a href="#home">Người gửi ý kiến</a><a href="#staff">Quản trị</a></nav></header>`;
+const foot=()=>`<footer>Thông tin được bảo mật và chỉ dùng để xử lý phản hồi. Kênh này không thay thế kênh khẩn cấp: nếu có nguy hiểm tức thời, hãy báo ngay cho giáo viên hoặc người lớn gần nhất.<br><br><b>© 2026 TH&amp;THCS VĨNH GIA 2. All rights reserved</b></footer>`;
+async function sendOtp(em,msg,btn){const v=$(em).value.trim();if(!/^\S+@\S+\.\S+$/.test(v))return $(msg).textContent="Vui lòng nhập email hợp lệ.";btn.disabled=true;$(msg).textContent="Đang gửi mã...";const r=await api("otp",{email:v});$(msg).textContent=r.ok?"Đã gửi mã đến email. Mã có hiệu lực 10 phút (xem cả mục thư rác).":r.msg||"Chưa gửi được mã.";setTimeout(()=>btn.disabled=false,r.ok?60000:3000)}
 
 async function go(){const h=location.hash.slice(1)||"home";scrollTo(0,0);
  if(!sb){app.innerHTML=bar()+'<main class="w"><div class="card">Chưa kết nối cơ sở dữ liệu. Hãy điền địa chỉ và khóa trong file config.js.</div></main>';return}
  if(!groups.length)groups=(await api("groups")).groups||[];
  if(h.startsWith("send"))return send(h.split("-")[1]||"phananh");
- ({track,info,staffApp}[h]||home)()}
+ ({track,info,staff:staffApp,staffApp}[h]||home)()}
 addEventListener("hashchange",go);
 
-function home(){app.innerHTML=bar()+`<section class="hero"><img class="lg" src="logo.jpg" alt="Logo trường"><p class="sc">TRƯỜNG TH&amp;THCS VĨNH GIA 2</p><h1>KÊNH PHẢN HỒI VÀ TIẾP NHẬN THÔNG TIN</h1><p>Mọi ý kiến đều được lắng nghe và tiếp nhận.</p><p class="slo">Lắng nghe – Tiếp nhận – Đồng hành – Giải quyết</p></section>
-<main class="w"><div class="cards">${[["send-phananh","📣","GỬI PHẢN ÁNH, KIẾN NGHỊ"],["send-gopy","💡","GỬI GÓP Ý, ĐỀ XUẤT"],["send-hotro","🤝","ĐĂNG KÝ HỖ TRỢ"],["track","🔎","THEO DÕI PHẢN HỒI"],["info","📘","TRA CỨU THÔNG TIN"]].map(([h,i,t])=>`<a class="cd" href="#${h}"><span>${i}</span><b>${t}</b></a>`).join("")}</div>
-<div class="card"><h3 style="margin-top:0">Nguyên tắc tiếp nhận</h3><ul><li>Tôn trọng mọi ý kiến đóng góp.</li><li>Bảo mật thông tin cá nhân.</li><li>Tiếp nhận và xử lý đúng trách nhiệm.</li><li>Không phân biệt đối tượng gửi thông tin.</li><li>Phản hồi kết quả trong thời gian phù hợp.</li></ul></div></main>`+foot()}
+function home(){app.innerHTML=bar()+`<section class="hero"><div><h1>Mỗi ý kiến đều được lắng nghe</h1><p>Dành cho học sinh, cha mẹ học sinh, viên chức, người lao động và người dân. Lắng nghe, tiếp nhận, đồng hành, giải quyết.</p><div class="go"><a class="btn y" href="#send-phananh">Gửi ý kiến ngay</a><a class="btn g" href="#track">Tra cứu kết quả</a></div></div></section>
+<main class="w"><div class="cards">${[["send-phananh","📣","Phản ánh, kiến nghị","Vấn đề cần nhà trường giải quyết","#c8202f"],["send-gopy","💡","Góp ý, đề xuất","Sáng kiến xây dựng nhà trường","#eab42f"],["send-hotro","🤝","Đăng ký hỗ trợ","Học tập, tâm lý, hoàn cảnh","#2f7d3a"],["send-khen","🌟","Khen ngợi, biểu dương","Người tốt, việc tốt","#eab42f"],["send-hoidap","❓","Hỏi đáp thông tin","Lịch, thủ tục, chính sách","#123f8c"],["track","🔎","Theo dõi phản hồi","Bằng mã hoặc email","#123f8c"],["info","📘","Quy trình xử lý","Các bước và thời hạn","#2f7d3a"]].map(([h,i,t,m,c])=>`<a class="cd" style="--c:${c}" href="#${h}"><span>${i}</span><div><b>${t}</b><small>${m}</small></div></a>`).join("")}</div>
+<div class="card"><h3 style="margin-top:0">Nguyên tắc tiếp nhận</h3><ul><li>Tôn trọng mọi ý kiến đóng góp.</li><li>Bảo mật thông tin cá nhân.</li><li>Tiếp nhận và xử lý đúng trách nhiệm, không phân biệt đối tượng.</li><li>Phản hồi kết quả trong thời gian phù hợp.</li></ul></div></main>`+foot()}
 
 function info(){app.innerHTML=bar()+`<main class="w"><h2>Quy trình xử lý thông tin</h2><div class="card"><ol><li>Gửi thông tin, nhận mã tiếp nhận.</li><li>Hệ thống lưu dữ liệu, quản trị viên kiểm tra và phân loại.</li><li>Lãnh đạo phân công người phụ trách, đặt thời hạn.</li><li>Người phụ trách xác minh, xử lý, cập nhật tiến độ.</li><li>Lãnh đạo xem xét, phê duyệt kết quả.</li><li>Kết quả được cập nhật cho người gửi qua mã tra cứu.</li><li>Lưu trữ hồ sơ, thống kê.</li></ol></div>
 <h3>Nhóm nội dung và thời hạn xử lý dự kiến</h3><div class="card">${AUD.map(a=>{const l=groups.filter(g=>g.audience===a);return l.length?`<p><b>${a}</b><br>${l.map(g=>`${E(g.name)} (${g.sla_days} ngày)`).join("; ")}</p>`:""}).join("")}<p class="mu">Nội dung liên quan an toàn, bạo lực học đường được xử lý ưu tiên.</p></div></main>`+foot()}
@@ -76,27 +90,31 @@ const b64=bl=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.r
 const shrink=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.72)};i.onerror=no;i.src=u});
 function send(kind){app.innerHTML=bar()+`<main class="w"><h2>${KIND[kind]||KIND.phananh}</h2><form id="f" class="card"><label>Bạn là</label><select id="aud">${AUD.map(a=>`<option>${a}</option>`).join("")}</select>
 <label class="sw"><input type="checkbox" id="an" checked>Gửi ẩn danh (vẫn nhận mã để tra cứu kết quả)</label>
-<div id="who" hidden><label>Họ và tên</label><input id="nm" maxlength="100"><label>Số điện thoại</label><input id="ph" inputmode="tel" maxlength="20"><label>Email (không bắt buộc)</label><input id="em" type="email"><label>Lớp hoặc bộ phận công tác</label><input id="un" maxlength="100"></div>
+<div id="who" hidden><label>Họ và tên</label><input id="nm" maxlength="100"><label>Số điện thoại</label><input id="ph" inputmode="tel" maxlength="20"><label>Lớp hoặc bộ phận công tác</label><input id="un" maxlength="100"></div>
+<label>Email nhận xác nhận và kết quả (không bắt buộc)</label><div class="otp"><input id="em" type="email"><button type="button" class="btn s" id="gm">Gửi mã OTP</button></div><input id="ot" inputmode="numeric" maxlength="6" placeholder="Nhập mã OTP 6 số" style="margin-top:8px"><p class="mu" id="om">Khi gửi ẩn danh, cán bộ xử lý không nhìn thấy email của bạn.</p>
 <label>Nhóm nội dung</label><select id="grp"></select><label>Tiêu đề</label><input id="ti" maxlength="200"><label>Nội dung chi tiết</label><textarea id="co" rows="6" maxlength="5000"></textarea>
 <label>Địa điểm hoặc thời gian (nếu có)</label><input id="pt" maxlength="200"><label>Mức độ cần hỗ trợ</label><select id="lv"><option>Bình thường</option><option>Cần sớm</option><option>Khẩn cấp</option></select>
 <label>Hình ảnh đính kèm (nếu có, tối đa 3 ảnh)</label><input id="im" type="file" accept="image/*" multiple>
 <input id="hp" class="hp" tabindex="-1" autocomplete="off"><label class="sw" style="margin-top:16px"><input type="checkbox" id="ok">Tôi chịu trách nhiệm về nội dung cung cấp và đồng ý với nguyên tắc tiếp nhận, xử lý thông tin của nhà trường.</label>
 <p class="er" id="er"></p><button class="btn">GỬI THÔNG TIN</button></form></main>`+foot();
  const fill=()=>$("#grp").innerHTML=groups.filter(g=>g.audience===$("#aud").value||g.audience==="Chung").map(g=>`<option value="${g.id}">${E(g.name)}</option>`).join("");
- fill();$("#aud").onchange=fill;$("#an").onchange=()=>$("#who").hidden=$("#an").checked;
+ fill();$("#aud").onchange=fill;$("#gm").onclick=()=>sendOtp("#em","#om",$("#gm"));$("#an").onchange=()=>$("#who").hidden=$("#an").checked;
  $("#f").onsubmit=async e=>{e.preventDefault();const er=$("#er"),b=$("#f .btn"),an=$("#an").checked;
   if($("#ti").value.trim().length<3||$("#co").value.trim().length<10)return er.textContent="Vui lòng nhập tiêu đề và nội dung chi tiết hơn.";
   if(!an&&!$("#ph").value.trim()&&!$("#em").value.trim())return er.textContent="Vui lòng nhập số điện thoại hoặc email, hoặc chọn gửi ẩn danh.";
+  if($("#em").value.trim()&&!/^\d{6}$/.test($("#ot").value.trim()))return er.textContent="Vui lòng lấy và nhập mã OTP, hoặc để trống ô email.";
   if(!$("#ok").checked)return er.textContent="Vui lòng tích vào ô cam kết.";
   b.disabled=true;b.textContent="Đang gửi...";er.textContent="";
   let imgs=[];const fs=[...$("#im").files].slice(0,3);
   if(fs.length){er.textContent="Đang xử lý hình ảnh...";try{for(const f of fs)imgs.push(await b64(await shrink(f)))}catch(x){er.textContent="Không đọc được hình ảnh. Hãy thử ảnh khác hoặc gửi không kèm ảnh.";b.disabled=false;b.textContent="GỬI THÔNG TIN";return}er.textContent=""}
-  const rs=await api("submit",{p:{images:imgs,kind:KIND[kind]||KIND.phananh,audience:$("#aud").value,anonymous:an,name:$("#nm").value,phone:$("#ph").value,email:$("#em").value,unit:$("#un").value,group_id:$("#grp").value,title:$("#ti").value.trim(),content:$("#co").value.trim(),place_time:$("#pt").value,level:$("#lv").value,hp:$("#hp").value}}),data=rs.code;
+  const rs=await api("submit",{p:{images:imgs,kind:KIND[kind]||KIND.phananh,audience:$("#aud").value,anonymous:an,name:$("#nm").value,phone:$("#ph").value,email:$("#em").value.trim(),otp:$("#ot").value.trim(),unit:$("#un").value,group_id:$("#grp").value,title:$("#ti").value.trim(),content:$("#co").value.trim(),place_time:$("#pt").value,level:$("#lv").value,hp:$("#hp").value}}),data=rs.code;
   if(!rs.ok){er.textContent=rs.msg||"Chưa gửi được, vui lòng thử lại sau.";b.disabled=false;b.textContent="GỬI THÔNG TIN";return}
   app.innerHTML=bar()+`<main class="w"><div class="card"><h2 style="margin-top:0">✅ Đã gửi thông tin thành công</h2><p>Hãy lưu mã tiếp nhận để theo dõi kết quả:</p><div class="code">${E(data)}</div><button class="btn y s" id="cp">Sao chép mã</button> <a class="btn s" href="#track" style="display:inline-block">Theo dõi tiến độ</a><p class="mu">Vào mục “Theo dõi”, nhập mã này để xem tình trạng xử lý và kết quả phản hồi.</p></div></main>`+foot();
   $("#cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(data);$("#cp").textContent="Đã sao chép"}}}
 
-function track(){app.innerHTML=bar()+`<main class="w"><h2>Theo dõi phản hồi</h2><form id="t" class="card"><label>Mã tiếp nhận</label><input id="c" placeholder="PH-2026-0001-AB12C" autocapitalize="characters"><button class="btn">TRA CỨU</button></form><div id="rs"></div></main>`+foot();
+function track(){app.innerHTML=bar()+`<main class="w"><h2>Theo dõi phản hồi</h2><form id="t" class="card"><label>Mã tiếp nhận</label><input id="c" placeholder="PH-2026-0001-AB12C" autocapitalize="characters"><button class="btn">TRA CỨU</button></form><div id="rs"></div><form id="me" class="card"><label>Hoặc xem tất cả phản hồi đã gửi bằng email</label><div class="otp"><input id="te" type="email"><button type="button" class="btn s" id="tg">Gửi mã OTP</button></div><input id="to2" inputmode="numeric" maxlength="6" placeholder="Nhập mã OTP 6 số" style="margin-top:8px"><p class="mu" id="tm"></p><button class="btn">XEM PHẢN HỒI CỦA TÔI</button></form></main>`+foot();
+ $("#tg").onclick=()=>sendOtp("#te","#tm",$("#tg"));
+ $("#me").onsubmit=async e=>{e.preventDefault();const r=await api("mine",{email:$("#te").value.trim(),otp:$("#to2").value.trim()});$("#tm").innerHTML=!r.ok?E(r.msg||"Chưa tra cứu được."):r.list.map(c=>`<span class="row"><b>${E(c.code)}</b> ${E(c.title)}<br>${E(c.status)}</span>`).join("")||"Email này chưa có phản hồi nào."};
  $("#t").onsubmit=async e=>{e.preventDefault();const data=(await api("lookup",{code:$("#c").value})).d;const r=$("#rs");
   if(!data)return r.innerHTML='<div class="card">Không tìm thấy mã này. Vui lòng kiểm tra lại.</div>';
   const i=ST.indexOf(data.status);
@@ -142,7 +160,7 @@ async function openCase(id){const c=cases.find(x=>x.id===id),ev=(await api("even
  ${adm?`<label>Người phụ trách</label><select id="a"><option value="">Chưa phân công</option>${staff.map(s=>`<option value="${s.id}" ${s.id===c.assignee?"selected":""}>${E(s.full_name)}</option>`).join("")}</select><label>Hạn xử lý</label><input id="d" type="date" value="${c.due_at?c.due_at.slice(0,10):""}">`:""}
  <label>Ghi chú xử lý (nội bộ, lưu vào lịch sử)</label><textarea id="n" rows="3"></textarea>
  <label>${adm?"Nội dung phản hồi gửi người gửi":"Đề xuất phương án, kết quả xác minh (chờ lãnh đạo duyệt)"}</label><textarea id="r" rows="4">${E(c.result)}</textarea>
- ${adm?`<label class="sw"><input type="checkbox" id="pb" ${c.published?"checked":""}>Phê duyệt và công khai kết quả cho người gửi</label>`:""}
+ ${adm?`<label class="sw"><input type="checkbox" id="pb" ${c.published?"checked":""}>Phê duyệt, công khai kết quả (tự gửi email nếu người gửi đã xác thực)</label>`:""}
  <p class="er" id="er"></p><button class="btn">Lưu cập nhật</button> <button type="button" class="btn g" id="x">Đóng</button></form></div>`;
  md.className="modal";md.hidden=false;$("#x").onclick=()=>md.hidden=true;
  $("#u").onsubmit=async e=>{e.preventDefault();let s=$("#s").value;const p={action:""};const a=adm?$("#a").value:c.assignee;

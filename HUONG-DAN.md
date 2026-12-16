@@ -29,3 +29,10 @@ Dữ liệu lưu trong **Google Sheet**, hình ảnh lưu trong **Google Drive**
 - Drive miễn phí 15 GB dùng chung với Gmail; ảnh được nén còn khoảng 300 KB nên đủ cho hàng chục nghìn ảnh.
 - Phù hợp quy mô một trường (vài nghìn hồ sơ). Cuối mỗi năm học nên tạo bản Sheet mới và lưu trữ bản cũ.
 - Chưa có: video đính kèm, OTP người gửi, thông báo qua kênh khác ngoài email.
+
+## Cập nhật bản mới (OTP, email, nhóm nội dung)
+1. Apps Script: ghi lại dòng `NOTIFY_EMAIL` đang dùng, dán toàn bộ `Code.gs` mới, điền lại email đó, bấm Lưu.
+2. Chọn hàm `boSungNhom`, bấm Chạy (cấp quyền nếu được hỏi).
+3. Triển khai > Quản lý bản triển khai > biểu tượng bút > Phiên bản mới > Triển khai (giữ nguyên URL).
+4. Đưa `index.html` mới lên GitHub; Vercel tự cập nhật.
+5. Chạy thử: gửi OTP, gửi phản hồi, phê duyệt kết quả, kiểm tra hộp thư.

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kênh phản hồi – Trường TH&THCS Vĩnh Gia 2</title><meta name="theme-color" content="#0f3d91"><link rel="icon" href="logo.jpg">
+<style>
+:root{--b:#0f3d91;--t:#0e8f8f;--y:#f4b400;--bg:#f3f7fb;--ink:#14263b;--mu:#5c6c80;--ln:#d8e1ea;--r:#c62828;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}.w{max-width:960px;margin:0 auto;padding:16px}
+.top{background:var(--b);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px}
+.brand{display:flex;gap:10px;align-items:center}.brand img{width:40px;height:40px;border-radius:50%;background:#fff}.brand b{display:block;font-size:13px}.brand small{font-size:11px;opacity:.85}
+.top nav{display:flex;gap:14px;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(160deg,var(--b),#0a2a66 70%,var(--t));color:#fff;text-align:center;padding:28px 16px 40px}
+.hero .lg{width:96px;height:96px;border-radius:50%;background:#fff;border:4px solid #fff}.sc{margin:10px 0 2px;font-weight:700;letter-spacing:.04em;color:#cfe3ff;font-size:14px}
+.hero h1{font-size:22px;line-height:1.25;margin:4px 0 8px}.slo{color:var(--y);font-weight:700;margin:6px 0 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-24px}
+.cd{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 6px 18px rgba(15,61,145,.1);border-top:4px solid var(--y)}
+.cd span{display:block;font-size:30px}.cd b{font-size:13px;color:var(--b)}.cd:first-child{grid-column:1/-1}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;border:1.5px solid var(--ln);border-radius:10px;padding:11px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:auto;margin-right:8px}.sw{font-weight:500;display:flex;align-items:flex-start}
+.btn{background:var(--b);color:#fff;border:0;border-radius:12px;padding:13px 18px;font:700 15px inherit;cursor:pointer;margin-top:16px}.btn.y{background:var(--y);color:#14263b}.btn.s{margin:0;padding:8px 12px;font-size:13px}.btn.g{background:#e6edf5;color:var(--ink)}
+form .btn{width:100%}.er{color:var(--r);font-size:14px;min-height:20px;margin:8px 0 0}.hp{position:absolute;left:-9999px}
+.code{font:800 24px monospace;background:#eef4fb;padding:14px;border-radius:10px;text-align:center;word-break:break-all;margin:12px 0}
+.steps{list-style:none;padding:0;margin:14px 0;border-left:3px solid var(--ln);margin-left:8px}.steps li{padding:0 0 12px 16px;position:relative;color:var(--mu)}
+.steps li:before{content:"";position:absolute;left:-10px;top:4px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ln)}
+.steps li.on{color:var(--ink)}.steps li.on:before{background:var(--t);border-color:var(--t)}.steps li.cur{font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.st{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:13px;color:var(--mu)}.st b{display:block;font-size:26px;color:var(--b)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.br{display:grid;grid-template-columns:130px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.br i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--t),var(--b))}
+.al{border-color:var(--r);background:#fff6f5}.row{display:block;padding:8px 0;border-top:1px solid var(--ln);cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{border:0;background:#e6edf5;border-radius:999px;padding:9px 16px;font:700 14px inherit;cursor:pointer}.tabs button.on{background:var(--b);color:#fff}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.fl input,.fl select{padding:8px;font-size:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{border-bottom:1px solid var(--ln);padding:8px;text-align:left;white-space:nowrap}th{background:#eef4fb}
+.tg{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:4px;color:#fff}.tg.r{background:var(--r)}.tg.o{background:#e67e00}
+.modal{position:fixed;inset:0;background:rgba(10,30,60,.55);overflow:auto;padding:16px;z-index:9}.modal[hidden]{display:none}.modal>div{background:#fff;max-width:640px;margin:0 auto;border-radius:14px;padding:18px}
+.ev{font-size:13px;border-left:3px solid var(--t);padding:2px 10px;margin:8px 0}.mu{color:var(--mu);font-size:13px}
+footer{text-align:center;color:var(--mu);font-size:12.5px;padding:20px 16px 40px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}.cd:first-child{grid-column:auto}.hero h1{font-size:30px}}
+@media print{.top,.tabs,.noprint,footer{display:none!important}body{background:#fff}}
+</style></head><body>
+<div id="app"></div><div id="md" hidden></div>
+<script src="config.js"></script>
+<script>
+const C=window.CONFIG||{},sb=C.api?1:null;let TK="";try{TK=sessionStorage.getItem("tk")||""}catch(x){}
+const api=async(a,d={})=>{try{const r=await fetch(C.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a,tk:TK,...d})});return await r.json()}catch(e){return {ok:false}}};
+const $=s=>document.querySelector(s),app=$("#app");
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D=d=>d?new Date(d).toLocaleDateString("vi-VN"):"",DT=d=>d?new Date(d).toLocaleString("vi-VN"):"";
+const ST=["Đã tiếp nhận","Đang phân loại","Đã chuyển phụ trách","Đang xử lý","Chờ bổ sung thông tin","Đã có kết quả phản hồi","Đã hoàn thành","Không thuộc thẩm quyền"];
+const AUD=["Viên chức, người lao động","Học sinh","Cha mẹ học sinh","Người dân","Khác"];
+const KIND={phananh:"Phản ánh, kiến nghị",gopy:"Góp ý, đề xuất",hotro:"Đăng ký hỗ trợ"};
+let groups=[],me=null,cases=[],staff=[],tab="dash",F={};
+const done=s=>s===ST[6]||s===ST[7],over=c=>c.due_at&&!done(c.status)&&new Date(c.due_at)<new Date();
+const gname=id=>(groups.find(g=>g.id===id)||{}).name||"",sname=id=>(staff.find(s=>s.id===id)||{}).full_name||"Chưa phân công";
+const tags=c=>(c.alert?'<span class="tg r">Khẩn</span>':"")+(over(c)?'<span class="tg o">Quá hạn</span>':"");
+const bars=m=>{const k=Object.entries(m).sort((a,b)=>b[1]-a[1]),x=Math.max(1,...k.map(v=>v[1]));return k.length?k.map(([a,b])=>`<div class="br"><span>${E(a)}</span><i style="width:${b/x*100}%"></i><b>${b}</b></div>`).join(""):'<p class="mu">Chưa có dữ liệu</p>'};
+const cnt=(l,f)=>l.reduce((m,c)=>{const v=f(c);m[v]=(m[v]||0)+1;return m},{});
+const bar=()=>`<header class="top"><a href="#home" class="brand"><img src="logo.jpg" alt="Logo"><span><b>TRƯỜNG TH&amp;THCS VĨNH GIA 2</b><small>Kênh phản hồi và tiếp nhận thông tin</small></span></a><nav><a href="#track">Theo dõi</a><a href="#staff">Cán bộ</a></nav></header>`;
+const foot=()=>`<footer>Trường TH&amp;THCS Vĩnh Gia 2 · An Giang<br>Thông tin được bảo mật và chỉ dùng để xử lý phản hồi. Ứng dụng không thay thế kênh khẩn cấp: nếu có nguy hiểm tức thời, hãy gọi 113 hoặc 115; trẻ em cần bảo vệ gọi 111.</footer>`;
+
+async function go(){const h=location.hash.slice(1)||"home";scrollTo(0,0);
+ if(!sb){app.innerHTML=bar()+'<main class="w"><div class="card">Chưa kết nối cơ sở dữ liệu. Hãy điền địa chỉ và khóa trong file config.js.</div></main>';return}
+ if(!groups.length)groups=(await api("groups")).groups||[];
+ if(h.startsWith("send"))return send(h.split("-")[1]||"phananh");
+ ({track,info,staffApp}[h]||home)()}
+addEventListener("hashchange",go);
+
+function home(){app.innerHTML=bar()+`<section class="hero"><img class="lg" src="logo.jpg" alt="Logo trường"><p class="sc">TRƯỜNG TH&amp;THCS VĨNH GIA 2</p><h1>KÊNH PHẢN HỒI VÀ TIẾP NHẬN THÔNG TIN</h1><p>Mọi ý kiến đều được lắng nghe và tiếp nhận.</p><p class="slo">Lắng nghe – Tiếp nhận – Đồng hành – Giải quyết</p></section>
+<main class="w"><div class="cards">${[["send-phananh","📣","GỬI PHẢN ÁNH, KIẾN NGHỊ"],["send-gopy","💡","GỬI GÓP Ý, ĐỀ XUẤT"],["send-hotro","🤝","ĐĂNG KÝ HỖ TRỢ"],["track","🔎","THEO DÕI PHẢN HỒI"],["info","📘","TRA CỨU THÔNG TIN"]].map(([h,i,t])=>`<a class="cd" href="#${h}"><span>${i}</span><b>${t}</b></a>`).join("")}</div>
+<div class="card"><h3 style="margin-top:0">Nguyên tắc tiếp nhận</h3><ul><li>Tôn trọng mọi ý kiến đóng góp.</li><li>Bảo mật thông tin cá nhân.</li><li>Tiếp nhận và xử lý đúng trách nhiệm.</li><li>Không phân biệt đối tượng gửi thông tin.</li><li>Phản hồi kết quả trong thời gian phù hợp.</li></ul></div></main>`+foot()}
+
+function info(){app.innerHTML=bar()+`<main class="w"><h2>Quy trình xử lý thông tin</h2><div class="card"><ol><li>Gửi thông tin, nhận mã tiếp nhận.</li><li>Hệ thống lưu dữ liệu, quản trị viên kiểm tra và phân loại.</li><li>Lãnh đạo phân công người phụ trách, đặt thời hạn.</li><li>Người phụ trách xác minh, xử lý, cập nhật tiến độ.</li><li>Lãnh đạo xem xét, phê duyệt kết quả.</li><li>Kết quả được cập nhật cho người gửi qua mã tra cứu.</li><li>Lưu trữ hồ sơ, thống kê.</li></ol></div>
+<h3>Nhóm nội dung và thời hạn xử lý dự kiến</h3><div class="card">${AUD.map(a=>{const l=groups.filter(g=>g.audience===a);return l.length?`<p><b>${a}</b><br>${l.map(g=>`${E(g.name)} (${g.sla_days} ngày)`).join("; ")}</p>`:""}).join("")}<p class="mu">Nội dung liên quan an toàn, bạo lực học đường được xử lý ưu tiên.</p></div></main>`+foot()}
+
+const b64=bl=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(bl)});
+const shrink=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.72)};i.onerror=no;i.src=u});
+function send(kind){app.innerHTML=bar()+`<main class="w"><h2>${KIND[kind]||KIND.phananh}</h2><form id="f" class="card"><label>Bạn là</label><select id="aud">${AUD.map(a=>`<option>${a}</option>`).join("")}</select>
+<label class="sw"><input type="checkbox" id="an" checked>Gửi ẩn danh (vẫn nhận mã để tra cứu kết quả)</label>
+<div id="who" hidden><label>Họ và tên</label><input id="nm" maxlength="100"><label>Số điện thoại</label><input id="ph" inputmode="tel" maxlength="20"><label>Email (không bắt buộc)</label><input id="em" type="email"><label>Lớp hoặc bộ phận công tác</label><input id="un" maxlength="100"></div>
+<label>Nhóm nội dung</label><select id="grp"></select><label>Tiêu đề</label><input id="ti" maxlength="200"><label>Nội dung chi tiết</label><textarea id="co" rows="6" maxlength="5000"></textarea>
+<label>Địa điểm hoặc thời gian (nếu có)</label><input id="pt" maxlength="200"><label>Mức độ cần hỗ trợ</label><select id="lv"><option>Bình thường</option><option>Cần sớm</option><option>Khẩn cấp</option></select>
+<label>Hình ảnh đính kèm (nếu có, tối đa 3 ảnh)</label><input id="im" type="file" accept="image/*" multiple>
+<input id="hp" class="hp" tabindex="-1" autocomplete="off"><label class="sw" style="margin-top:16px"><input type="checkbox" id="ok">Tôi chịu trách nhiệm về nội dung cung cấp và đồng ý với nguyên tắc tiếp nhận, xử lý thông tin của nhà trường.</label>
+<p class="er" id="er"></p><button class="btn">GỬI THÔNG TIN</button></form></main>`+foot();
+ const fill=()=>$("#grp").innerHTML=groups.filter(g=>g.audience===$("#aud").value||g.audience==="Chung").map(g=>`<option value="${g.id}">${E(g.name)}</option>`).join("");
+ fill();$("#aud").onchange=fill;$("#an").onchange=()=>$("#who").hidden=$("#an").checked;
+ $("#f").onsubmit=async e=>{e.preventDefault();const er=$("#er"),b=$("#f .btn"),an=$("#an").checked;
+  if($("#ti").value.trim().length<3||$("#co").value.trim().length<10)return er.textContent="Vui lòng nhập tiêu đề và nội dung chi tiết hơn.";
+  if(!an&&!$("#ph").value.trim()&&!$("#em").value.trim())return er.textContent="Vui lòng nhập số điện thoại hoặc email, hoặc chọn gửi ẩn danh.";
+  if(!$("#ok").checked)return er.textContent="Vui lòng tích vào ô cam kết.";
+  b.disabled=true;b.textContent="Đang gửi...";er.textContent="";
+  let imgs=[];const fs=[...$("#im").files].slice(0,3);
+  if(fs.length){er.textContent="Đang xử lý hình ảnh...";try{for(const f of fs)imgs.push(await b64(await shrink(f)))}catch(x){er.textContent="Không đọc được hình ảnh. Hãy thử ảnh khác hoặc gửi không kèm ảnh.";b.disabled=false;b.textContent="GỬI THÔNG TIN";return}er.textContent=""}
+  const rs=await api("submit",{p:{images:imgs,kind:KIND[kind]||KIND.phananh,audience:$("#aud").value,anonymous:an,name:$("#nm").value,phone:$("#ph").value,email:$("#em").value,unit:$("#un").value,group_id:$("#grp").value,title:$("#ti").value.trim(),content:$("#co").value.trim(),place_time:$("#pt").value,level:$("#lv").value,hp:$("#hp").value}}),data=rs.code;
+  if(!rs.ok){er.textContent=rs.msg||"Chưa gửi được, vui lòng thử lại sau.";b.disabled=false;b.textContent="GỬI THÔNG TIN";return}
+  app.innerHTML=bar()+`<main class="w"><div class="card"><h2 style="margin-top:0">✅ Đã gửi thông tin thành công</h2><p>Hãy lưu mã tiếp nhận để theo dõi kết quả:</p><div class="code">${E(data)}</div><button class="btn y s" id="cp">Sao chép mã</button> <a class="btn s" href="#track" style="display:inline-block">Theo dõi tiến độ</a><p class="mu">Vào mục “Theo dõi”, nhập mã này để xem tình trạng xử lý và kết quả phản hồi.</p></div></main>`+foot();
+  $("#cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(data);$("#cp").textContent="Đã sao chép"}}}
+
+function track(){app.innerHTML=bar()+`<main class="w"><h2>Theo dõi phản hồi</h2><form id="t" class="card"><label>Mã tiếp nhận</label><input id="c" placeholder="PH-2026-0001-AB12C" autocapitalize="characters"><button class="btn">TRA CỨU</button></form><div id="rs"></div></main>`+foot();
+ $("#t").onsubmit=async e=>{e.preventDefault();const data=(await api("lookup",{code:$("#c").value})).d;const r=$("#rs");
+  if(!data)return r.innerHTML='<div class="card">Không tìm thấy mã này. Vui lòng kiểm tra lại.</div>';
+  const i=ST.indexOf(data.status);
+  r.innerHTML=`<div class="card"><b>${E(data.code)}</b><p class="mu">Ngày gửi: ${D(data.created_at)} · Nhóm: ${E(data.group)} · Cập nhật: ${DT(data.updated_at)}</p>
+  ${i===7?`<p><b>${ST[7]}.</b> Nội dung chưa thuộc thẩm quyền giải quyết của nhà trường.</p>`:`<ul class="steps">${ST.slice(0,7).map((s,k)=>`<li class="${k<=i?"on":""} ${k===i?"cur":""}">${s}</li>`).join("")}</ul>`}
+  ${data.result?`<div class="card" style="background:#eef7f7"><b>Kết quả phản hồi</b><p>${E(data.result)}</p></div>`:'<p class="mu">Chưa có kết quả phản hồi.</p>'}</div>`}}
+
+function login(msg){app.innerHTML=bar()+`<main class="w"><h2>Đăng nhập cán bộ</h2><form id="l" class="card"><label>Tên đăng nhập</label><input id="u" autocomplete="username" autocapitalize="none"><label>Mật khẩu</label><input id="p" type="password" autocomplete="current-password"><p class="er" id="er">${E(msg||"")}</p><button class="btn">ĐĂNG NHẬP</button></form></main>`;
+ $("#l").onsubmit=async e=>{e.preventDefault();$("#er").textContent="Đang đăng nhập...";const r=await api("login",{u:$("#u").value,p:$("#p").value});if(!r.ok)$("#er").textContent=r.msg||"Tên đăng nhập hoặc mật khẩu chưa đúng.";else{TK=r.tk;try{sessionStorage.setItem("tk",TK)}catch(x){}staffApp()}}}
+
+async function load(){const r=await api("list");if(!r.ok)throw 0;cases=r.cases;staff=r.staff}
+async function staffApp(){if(!TK)return login();const r=await api("me");if(!r.ok){TK="";try{sessionStorage.removeItem("tk")}catch(x){}return login(r.msg||"")}me=r.me;try{await load()}catch(x){return login("Không tải được dữ liệu. Vui lòng đăng nhập lại.")}shell()}
+function shell(){const RL={admin:"Quản trị",leader:"Lãnh đạo",handler:"Người phụ trách"};const T=[["dash","Tổng quan"],["list","Hồ sơ"],["rep","Báo cáo"]];if(me.role==="admin")T.push(["acc","Tài khoản"]);
+ app.innerHTML=bar()+`<main class="w"><div class="noprint" style="display:flex;justify-content:space-between;align-items:center"><span><b>${E(me.full_name)}</b> · ${RL[me.role]}</span><button class="btn g s" id="lo">Đăng xuất</button></div><div class="tabs">${T.map(([k,v])=>`<button data-t="${k}" class="${k===tab?"on":""}">${v}</button>`).join("")}</div><div id="pane"></div></main>`;
+ $("#lo").onclick=async()=>{await api("logout");TK="";try{sessionStorage.removeItem("tk")}catch(x){}me=null;login()};
+ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;shell()});({dash,list,rep,acc})[tab]()}
+const bindO=()=>document.querySelectorAll("[data-o]").forEach(a=>a.onclick=()=>openCase(a.dataset.o));
+
+function dash(){const op=cases.filter(c=>!done(c.status)),al=op.filter(c=>c.alert),od=op.filter(over),mo=cases.filter(c=>c.created_at>new Date(Date.now()-180*864e5).toISOString());
+ $("#pane").innerHTML=`<div class="stats">${[["Tổng tiếp nhận",cases.length],["Đang xử lý",op.length],["Đã hoàn thành",cases.length-op.length],["Quá hạn",od.length],["Khẩn cấp",al.length]].map(([a,b])=>`<div class="st"><b>${b}</b>${a}</div>`).join("")}</div>
+ ${al.length?`<div class="card al"><h3 style="margin-top:0">⚠️ Cần xử lý ngay</h3>${al.map(c=>`<a class="row" data-o="${c.id}"><b>${E(c.code)}</b> ${E(c.title)} ${tags(c)}</a>`).join("")}</div>`:""}
+ <div class="g2"><div class="card"><h3 style="margin-top:0">Theo nhóm nội dung</h3>${bars(cnt(cases,c=>gname(c.group_id)))}</div><div class="card"><h3 style="margin-top:0">Theo đối tượng gửi</h3>${bars(cnt(cases,c=>c.audience))}</div>
+ <div class="card"><h3 style="margin-top:0">Theo trạng thái</h3>${bars(cnt(cases,c=>c.status))}</div><div class="card"><h3 style="margin-top:0">Theo tháng (6 tháng gần nhất)</h3>${bars(cnt(mo,c=>c.created_at.slice(0,7)))}</div></div>`;bindO()}
+
+function flt(f){return cases.filter(c=>(!f.q||(c.code+" "+c.title+" "+c.content).toLowerCase().includes(f.q.toLowerCase()))&&(!f.from||c.created_at>=f.from)&&(!f.to||c.created_at<=f.to+"T23:59:59")&&(!f.aud||c.audience===f.aud)&&(!f.grp||c.group_id===f.grp)&&(!f.st||c.status===f.st)&&(!f.as||c.assignee===f.as)&&(!f.od||over(c)))}
+const fhtml=()=>`<div class="fl noprint"><input id="q" placeholder="Tìm mã, từ khóa" value="${E(F.q)}"><input id="from" type="date" value="${F.from||""}" title="Từ ngày"><input id="to" type="date" value="${F.to||""}" title="Đến ngày">
+<select id="aud"><option value="">Mọi đối tượng</option>${AUD.map(a=>`<option ${F.aud===a?"selected":""}>${a}</option>`).join("")}</select>
+<select id="grp"><option value="">Mọi nhóm</option>${groups.map(g=>`<option value="${g.id}" ${F.grp===g.id?"selected":""}>${E(g.name)}</option>`).join("")}</select>
+<select id="st"><option value="">Mọi trạng thái</option>${ST.map(s=>`<option ${F.st===s?"selected":""}>${s}</option>`).join("")}</select>
+<select id="as"><option value="">Mọi người phụ trách</option>${staff.map(s=>`<option value="${s.id}" ${F.as===s.id?"selected":""}>${E(s.full_name)}</option>`).join("")}</select>
+<label class="sw" style="margin:0;align-items:center"><input type="checkbox" id="od" ${F.od?"checked":""}>Quá hạn</label></div>`;
+const bindF=fn=>["q","from","to","aud","grp","st","as","od"].forEach(k=>{$("#"+k).oninput=()=>{F={q:$("#q").value,from:$("#from").value,to:$("#to").value,aud:$("#aud").value,grp:$("#grp").value,st:$("#st").value,as:$("#as").value,od:$("#od").checked};fn()}});
+
+function list(){$("#pane").innerHTML=fhtml()+'<div class="tw card" id="tb" style="padding:0"></div>';bindF(draw);draw();
+ function draw(){const l=flt(F);$("#tb").innerHTML=`<table><tr><th>STT</th><th>Mã</th><th>Ngày gửi</th><th>Đối tượng</th><th>Nhóm nội dung</th><th>Mức độ</th><th>Người phụ trách</th><th>Hạn xử lý</th><th>Trạng thái</th><th></th></tr>${l.map((c,i)=>`<tr><td>${i+1}</td><td>${E(c.code)}${tags(c)}</td><td>${D(c.created_at)}</td><td>${E(c.audience)}</td><td>${E(gname(c.group_id))}</td><td>${c.level}</td><td>${E(sname(c.assignee))}</td><td>${D(c.due_at)}</td><td>${c.status}</td><td><button class="btn s" data-o="${c.id}">Mở</button></td></tr>`).join("")||'<tr><td colspan="10">Không có hồ sơ phù hợp</td></tr>'}</table>`;bindO()}}
+
+async function openCase(id){const c=cases.find(x=>x.id===id),ev=(await api("events",{id})).ev||[],adm=me.role!=="handler",md=$("#md"),urls=await Promise.all((c.images||[]).map(async(p,k)=>{const r=await api("image",{id,k});return r.ok?"data:image/jpeg;base64,"+r.d:""}));
+ const sts=adm?ST:[ST[3],ST[4]];if(!sts.includes(c.status))sts.unshift(c.status);
+ md.innerHTML=`<div><h3 style="margin-top:0">${E(c.code)} ${tags(c)}</h3><p><b>${E(c.title)}</b></p><p style="white-space:pre-wrap">${E(c.content)}</p>${urls.filter(Boolean).map(u=>`<img src="${u}" alt="Hình đính kèm" onclick="const s=this.style,z=s.width==='96px';s.width=z?'100%':'96px';s.height=z?'auto':'96px'" style="width:96px;height:96px;object-fit:cover;border-radius:8px;margin:4px 4px 4px 0;cursor:zoom-in">`).join("")}
+ <p class="mu">${E(c.kind)} · ${E(c.audience)} · ${E(gname(c.group_id))} · Mức độ: ${c.level}<br>Gửi: ${DT(c.created_at)}${c.place_time?" · "+E(c.place_time):""}<br>Người gửi: ${c.anonymous?"Ẩn danh":E([c.sender_name,c.phone,c.email,c.unit].filter(Boolean).join(" · "))}</p>
+ <h4>Lịch sử xử lý</h4>${ev.map(x=>`<div class="ev"><b>${E(x.action)}</b> · ${E(x.actor_name||"")} · ${DT(x.at)}${x.note?`<br>${E(x.note)}`:""}</div>`).join("")}
+ <form id="u"><label>Trạng thái</label><select id="s">${sts.map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select>
+ ${adm?`<label>Người phụ trách</label><select id="a"><option value="">Chưa phân công</option>${staff.map(s=>`<option value="${s.id}" ${s.id===c.assignee?"selected":""}>${E(s.full_name)}</option>`).join("")}</select><label>Hạn xử lý</label><input id="d" type="date" value="${c.due_at?c.due_at.slice(0,10):""}">`:""}
+ <label>Ghi chú xử lý (nội bộ, lưu vào lịch sử)</label><textarea id="n" rows="3"></textarea>
+ <label>${adm?"Nội dung phản hồi gửi người gửi":"Đề xuất phương án, kết quả xác minh (chờ lãnh đạo duyệt)"}</label><textarea id="r" rows="4">${E(c.result)}</textarea>
+ ${adm?`<label class="sw"><input type="checkbox" id="pb" ${c.published?"checked":""}>Phê duyệt và công khai kết quả cho người gửi</label>`:""}
+ <p class="er" id="er"></p><button class="btn">Lưu cập nhật</button> <button type="button" class="btn g" id="x">Đóng</button></form></div>`;
+ md.className="modal";md.hidden=false;$("#x").onclick=()=>md.hidden=true;
+ $("#u").onsubmit=async e=>{e.preventDefault();let s=$("#s").value;const p={action:""};const a=adm?$("#a").value:c.assignee;
+  if(adm&&a&&a!==(c.assignee||"")&&(s===ST[0]||s===ST[1]))s=ST[2];
+  const act=[];if(s!==c.status)act.push("Chuyển trạng thái: "+s);if(adm&&a!==(c.assignee||""))act.push("Phân công: "+sname(a));
+  Object.assign(p,{status:s,note:$("#n").value,result:$("#r").value,action:act.join("; ")||(($("#r").value!==(c.result||""))?"Cập nhật nội dung phản hồi":"Cập nhật ghi chú")});
+  if(adm){p.assignee=a;p.due_at=$("#d").value?new Date($("#d").value+"T17:00:00").toISOString():"";p.published=$("#pb").checked;if(p.published!==c.published)p.action+=(p.action?"; ":"")+(p.published?"Phê duyệt kết quả":"Gỡ công khai kết quả")}
+  const rr=await api("update",{id,p});if(!rr.ok)return $("#er").textContent=rr.msg||"Không lưu được (có thể bạn không có quyền với thao tác này).";
+  md.hidden=true;await load();shell()}}
+
+function rep(){const l=flt(F),op=l.filter(c=>!done(c.status)),h=cnt(l.filter(c=>c.assignee),c=>sname(c.assignee));
+ $("#pane").innerHTML=fhtml()+`<div class="noprint"><button class="btn y s" id="xl">Xuất Excel (CSV)</button> <button class="btn s" id="pr">Xuất PDF / In</button></div>
+ <h3>Báo cáo: ${l.length} hồ sơ ${F.from||F.to?`(${F.from||"..."} đến ${F.to||"..."})`:""}</h3><div class="stats"><div class="st"><b>${l.length}</b>Tổng số</div><div class="st"><b>${l.length?Math.round((l.length-op.length)/l.length*100):0}%</b>Đã giải quyết</div><div class="st"><b>${op.length}</b>Đang xử lý</div><div class="st"><b>${l.filter(over).length}</b>Quá hạn</div></div>
+ <div class="g2"><div class="card"><h3 style="margin-top:0">Theo tháng</h3>${bars(cnt(l,c=>c.created_at.slice(0,7)))}</div><div class="card"><h3 style="margin-top:0">Cơ cấu nội dung</h3>${bars(cnt(l,c=>gname(c.group_id)))}</div>
+ <div class="card"><h3 style="margin-top:0">Theo đối tượng</h3>${bars(cnt(l,c=>c.audience))}</div><div class="card"><h3 style="margin-top:0">Hồ sơ theo người phụ trách</h3>${bars(h)}<p class="mu">Quá hạn theo người phụ trách:</p>${bars(cnt(l.filter(c=>c.assignee&&over(c)),c=>sname(c.assignee)))}</div></div>`;
+ bindF(rep);$("#pr").onclick=()=>print();
+ $("#xl").onclick=()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`,rows=[["STT","Mã tiếp nhận","Ngày gửi","Đối tượng","Nhóm nội dung","Mức độ","Người phụ trách","Hạn xử lý","Trạng thái"],...l.map((c,i)=>[i+1,c.code,D(c.created_at),c.audience,gname(c.group_id),c.level,sname(c.assignee),D(c.due_at),c.status])];
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv"}));a.download="bao-cao-phan-hoi.csv";a.click()}}
+
+function acc(){$("#pane").innerHTML=`<div class="card tw"><table><tr><th>Họ tên</th><th>Vai trò</th></tr>${staff.map(s=>`<tr><td>${E(s.full_name)}</td><td>${s.role}</td></tr>`).join("")}</table></div><div class="card"><b>Thêm hoặc khóa tài khoản</b><p class="mu">Mở Google Sheet của nhà trường, vào trang “Cán bộ”: thêm dòng mới (họ tên, tên đăng nhập, vai trò), nhập mật khẩu vào cột new_pass rồi chọn menu Kênh phản hồi > Áp dụng mật khẩu mới. Để khóa, bỏ tick cột active.</p></div>`}
+go();
+</script></body></html>

@@ -1,6 +1,6 @@
 // KÊNH PHẢN HỒI - TRƯỜNG TH&THCS VĨNH GIA 2 - phần máy chủ chạy trên Google (miễn phí)
 // Dán vào Google Sheet > Tiện ích mở rộng > Apps Script. Xem HUONG-DAN.md.
-const CFG = { NOTIFY_EMAIL: "email-nhan-thong-bao@gmail.com", FOLDER: "Kênh phản hồi - Hình ảnh", BACKUP: "Kênh phản hồi - Sao lưu", TTL: 6 * 3600 };
+const CFG = { NOTIFY_EMAIL: "hyn183995@gmail.com,huynhtridungvp@gmail.com", FOLDER: "Kênh phản hồi - Hình ảnh", BACKUP: "Kênh phản hồi - Sao lưu", TTL: 6 * 3600 };
 const ST = ["Đã tiếp nhận","Đang phân loại","Đã chuyển phụ trách","Đang xử lý","Chờ bổ sung thông tin","Đã có kết quả phản hồi","Đã hoàn thành","Không thuộc thẩm quyền"];
 const SH = { cases: "Hồ sơ", ev: "Lịch sử", staff: "Cán bộ", groups: "Nhóm nội dung" };
 const CH = ["id","code","created_at","kind","audience","anonymous","sender_name","phone","email","unit","group_id","title","content","place_time","level","alert","status","assignee","due_at","result","published","images","updated_at"];
@@ -139,7 +139,8 @@ function login_(user, pass) {
   const s = rows_(SH.staff, SC).find(x => x.id && on_(x.active) && String(x.username).toLowerCase() === String(user || "").trim().toLowerCase() && x.hash && x.hash === hash_(x.salt, String(pass || "")));
   if (!s) { cache.put(key, String(fails + 1), 900); return { ok: false, msg: "Tên đăng nhập hoặc mật khẩu chưa đúng." }; }
   cache.remove(key); const tk = Utilities.getUuid() + Utilities.getUuid(); cache.put("t_" + tk, s.id, CFG.TTL);
-  return { ok: true, tk };
+  const u = { id: s.id, full_name: s.full_name, role: s.role };
+  return Object.assign({ tk, me: { full_name: s.full_name, role: s.role } }, list_(u));
 }
 function auth_(tk) { if (!tk) return null; const id = CacheService.getScriptCache().get("t_" + tk); if (!id) return null;
   const s = rows_(SH.staff, SC).find(x => x.id === id && on_(x.active)); return s ? { id: s.id, full_name: s.full_name, role: s.role } : null; }

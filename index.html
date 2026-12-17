@@ -55,6 +55,15 @@ details{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12
 .otp{display:flex;gap:8px}.otp .btn{width:auto;white-space:nowrap}
 footer{background:var(--b);color:#dbe6f3;margin-top:40px;padding:30px 16px;line-height:1.9}
 @media(min-width:820px){.hg{grid-template-columns:1.25fr 1fr}}@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+/* menu dạng nút và hiệu ứng chuyển trang */
+.top nav{gap:8px}.top nav a.nb,.top nav a.nb:last-child{display:flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid var(--b);border-radius:10px;background:#fff;color:var(--b);box-shadow:0 3px 0 var(--b);transition:transform .12s,box-shadow .12s,background .2s}
+.top nav .nb .i{width:18px;height:18px}.top nav a.nb.send{background:var(--y);border-color:var(--y);box-shadow:0 3px 0 #a9853f}
+.top nav a.nb:hover{background:#eaf2f9}.top nav a.nb.send:hover{background:#e6c882}
+.top nav a.nb.on,.top nav a.nb:active{background:var(--b);color:#fff;border-color:var(--b);transform:translateY(3px);box-shadow:0 0 0 transparent}
+.btn,.tile,.tabs button{transition:transform .12s,box-shadow .2s}.btn:active,.tabs button:active,.tile:active{transform:scale(.95)}
+#app>main,#app>.hero{animation:vao .35s ease-out}@keyframes vao{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+body{overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){#app>main,#app>.hero{animation:none}}
 </style></head><body>
 <div id="app"></div><div id="md" hidden></div>
 <script src="config.js"></script>
@@ -77,14 +86,18 @@ const cnt=(l,f)=>l.reduce((m,c)=>{const v=f(c);m[v]=(m[v]||0)+1;return m},{});
 const U=window.UI;for(const k in U.colors)document.documentElement.style.setProperty("--"+k,U.colors[k]);
 const P={shield:"M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4",msg:"M4 4h16v13H9l-5 4z",users:"M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 010 7M18 14c2.500 1 4 3.500 4 7",cap:"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5",home:"M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6",school:"M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M12 5V2h4",file:"M6 2h9l5 5v15H6zM9 14l2 2 4-4",head:"M4 14v-2a8 8 0 0116 0v2M4 13h3v7H4zM17 13h3v7h-3z",clip:"M9 3h6v4H9zM9 5H5v17h14V5h-4M9 12h6M9 16h6",check:"M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6"};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.msg}"/></svg>`;
-const bar=()=>`<header class="top"><a href="#home" class="brand"><img src="${U.logo}" alt="Logo trường"><span><b>${E(U.school)}</b><small>${E(U.label)}</small></span></a><nav><a href="#home">Trang chủ</a><a href="#info">Quy trình</a><a href="#track">Tra cứu</a><a href="#staff">Quản trị</a><a class="send" href="#send-phananh">Gửi thông tin</a></nav></header>`;
+const bar=()=>{const h=(location.hash.slice(1)||"home").split("-")[0];return `<header class="top"><a href="#home" class="brand"><img src="${U.logo}" alt="Logo trường"><span><b>${E(U.school)}</b><small>${E(U.label)}</small></span></a><nav>${[["home","home","Trang chủ"],["info","clip","Quy trình"],["track","file","Tra cứu"],["staff","shield","Quản trị"],["send-phananh","msg","Gửi thông tin"]].map(([k,i,t])=>{const on=k.split("-")[0]===h;return `<a href="#${k}" class="nb${k[0]==="s"&&k[1]==="e"?" send":""}${on?" on":""}"${on?' aria-current="page"':""}>${ic(i)}${t}</a>`}).join("")}</nav></header>`};
+addEventListener("touchstart",()=>{},{passive:true});
 const notes=()=>`<div class="grid"><div class="note">${ic("shield")}<div><b>THÔNG TIN BẢO MẬT</b><p>Thông tin do người gửi cung cấp được bảo mật và chỉ sử dụng phục vụ công tác tiếp nhận, xác minh, xử lý phản ánh, kiến nghị theo quy định.</p></div></div><div class="note u">${ic("head")}<div><b>LƯU Ý VỀ THÔNG TIN KHẨN CẤP</b><p>Kênh này không thay thế các phương thức thông tin khẩn cấp. Đối với các vụ việc có nguy cơ gây mất an toàn hoặc cần được can thiệp ngay, đề nghị liên hệ trực tiếp Ban Giám hiệu, giáo viên phụ trách hoặc cơ quan chức năng có thẩm quyền để được hỗ trợ kịp thời.</p></div></div></div>`;
 const foot=()=>`<footer><div class="w"><b>${E(U.school)}</b><br>${E(U.label)}<br><i>“Lắng nghe – Tiếp nhận – Đồng hành – Giải quyết.”</i><br>Thông tin được bảo mật và chỉ sử dụng phục vụ công tác tiếp nhận, xử lý phản hồi theo quy định.<br><small>© 2026 TRƯỜNG TH&amp;THCS VĨNH GIA 2. ALL RIGHTS RESERVED.</small></div></footer>`;
 async function sendOtp(em,msg,btn){const v=$(em).value.trim();if(!/^\S+@\S+\.\S+$/.test(v))return $(msg).textContent="Vui lòng nhập email hợp lệ.";btn.disabled=true;$(msg).textContent="Đang gửi mã...";const r=await api("otp",{email:v});$(msg).textContent=r.ok?"Đã gửi mã đến email. Mã có hiệu lực 10 phút (xem cả mục thư rác).":r.msg||"Chưa gửi được mã.";setTimeout(()=>btn.disabled=false,r.ok?60000:3000)}
 
+let gp;try{groups=JSON.parse(localStorage.getItem("gr"))||[]}catch(x){}
+const lg=()=>gp||(gp=api("groups").then(r=>{if(r.groups){groups=r.groups;try{localStorage.setItem("gr",JSON.stringify(groups))}catch(x){}}else gp=null}));
 async function go(){const h=location.hash.slice(1)||"home";scrollTo(0,0);
  if(!sb){app.innerHTML=bar()+'<main class="w"><div class="card">Chưa kết nối cơ sở dữ liệu. Hãy điền địa chỉ và khóa trong file config.js.</div></main>';return}
- if(!groups.length)groups=(await api("groups")).groups||[];
+ const w=lg();
+ if(!groups.length&&(/^(send|info)/.test(h)||(h==="staff"&&TK))){app.innerHTML=bar()+'<main class="w"><div class="card">Đang tải dữ liệu, vui lòng chờ trong giây lát...</div></main>';await w;if(h!==(location.hash.slice(1)||"home"))return}
  if(h.startsWith("send")){const [,k,a]=h.split("-");send(k||"phananh");if(a){$("#aud").value=AUD[a];$("#aud").onchange()}return}
  ({track,info,staff:staffApp,staffApp}[h]||home)()}
 addEventListener("hashchange",go);
@@ -136,11 +149,11 @@ function track(){app.innerHTML=bar()+`<main class="w"><h2>Theo dõi phản hồi
   ${i===7?`<p><b>${ST[7]}.</b> Nội dung chưa thuộc thẩm quyền giải quyết của nhà trường.</p>`:`<ul class="steps">${ST.slice(0,7).map((s,k)=>`<li class="${k<=i?"on":""} ${k===i?"cur":""}">${s}</li>`).join("")}</ul>`}
   ${data.result?`<div class="card" style="background:#eef7f7"><b>Kết quả phản hồi</b><p>${E(data.result)}</p></div>`:'<p class="mu">Chưa có kết quả phản hồi.</p>'}</div>`}}
 
-function login(msg){app.innerHTML=bar()+`<main class="w"><h2>Đăng nhập cán bộ</h2><form id="l" class="card"><label>Tên đăng nhập</label><input id="u" autocomplete="username" autocapitalize="none"><label>Mật khẩu</label><input id="p" type="password" autocomplete="current-password"><p class="er" id="er">${E(msg||"")}</p><button class="btn">ĐĂNG NHẬP</button></form></main>`;
+function login(msg){app.innerHTML=bar()+`<main class="w"><h2>Đăng nhập cán bộ</h2><form id="l" class="card"><label>Tên đăng nhập</label><input id="u" autocomplete="off" autocapitalize="none"><label>Mật khẩu</label><input id="p" type="password" autocomplete="new-password"><p class="er" id="er">${E(msg||"")}</p><button class="btn">ĐĂNG NHẬP</button></form></main>`;
  $("#l").onsubmit=async e=>{e.preventDefault();$("#er").textContent="Đang đăng nhập...";const r=await api("login",{u:$("#u").value,p:$("#p").value});if(!r.ok)$("#er").textContent=r.msg||"Tên đăng nhập hoặc mật khẩu chưa đúng.";else{TK=r.tk;try{sessionStorage.setItem("tk",TK)}catch(x){}staffApp()}}}
 
 async function load(){const r=await api("list");if(!r.ok)throw 0;cases=r.cases;staff=r.staff}
-async function staffApp(){if(!TK)return login();const r=await api("me");if(!r.ok){TK="";try{sessionStorage.removeItem("tk")}catch(x){}return login(r.msg||"")}me=r.me;try{await load()}catch(x){return login("Không tải được dữ liệu. Vui lòng đăng nhập lại.")}shell()}
+async function staffApp(){if(!TK)return login();await lg();const r=await api("me");if(!r.ok){TK="";try{sessionStorage.removeItem("tk")}catch(x){}return login(r.msg||"")}me=r.me;try{await load()}catch(x){return login("Không tải được dữ liệu. Vui lòng đăng nhập lại.")}shell()}
 function shell(){const RL={admin:"Quản trị",leader:"Lãnh đạo",handler:"Người phụ trách"};const T=[["dash","Tổng quan"],["list","Hồ sơ"],["rep","Báo cáo"]];if(me.role==="admin")T.push(["acc","Tài khoản"]);
  app.innerHTML=bar()+`<main class="w"><div class="noprint" style="display:flex;justify-content:space-between;align-items:center"><span><b>${E(me.full_name)}</b> · ${RL[me.role]}</span><button class="btn g s" id="lo">Đăng xuất</button></div><div class="tabs">${T.map(([k,v])=>`<button data-t="${k}" class="${k===tab?"on":""}">${v}</button>`).join("")}</div><div id="pane"></div></main>`;
  $("#lo").onclick=async()=>{await api("logout");TK="";try{sessionStorage.removeItem("tk")}catch(x){}me=null;login()};

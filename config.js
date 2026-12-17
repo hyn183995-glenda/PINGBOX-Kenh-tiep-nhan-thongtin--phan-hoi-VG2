@@ -1,1 +1,1 @@
-window.CONFIG = { api: "https://script.google.com/macros/s/AKfycbwiWbkVGGxVd7DwoGix9Y-wHLb6jWNnPmqEZbCz_Qk2E4mX-7fB9jIhsFWLI8rXQcBd9w/exec" };  // Dán địa chỉ Web app của Google Apps Script (kết thúc bằng /exec)
+window.CONFIG = { api: "https://script.google.com/macros/s/AKfycbwTMU5xJe9MhFIH1i4kBzYr2ZaSpJgVIeF-_TJ4cFTf1sf2mZ63BZpaHjZ3TxIxun3h6A/exec" };  // Dán địa chỉ Web app của Google Apps Script (kết thúc bằng /exec)

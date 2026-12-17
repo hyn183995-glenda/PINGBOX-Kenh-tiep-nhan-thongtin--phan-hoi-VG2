@@ -19,7 +19,7 @@ const on_ = v => v === true || String(v).toUpperCase() === "TRUE";
 const safe_ = (v, n) => { v = String(v == null ? "" : v).slice(0, n || 300); return /^[=+\-@]/.test(v) ? "'" + v : v; };
 const out_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 function lock_(f) { const l = LockService.getScriptLock(); l.waitLock(25000); try { return f(); } finally { l.releaseLock(); } }
-function hash_(salt, pass) { let h = salt + pass; for (let i = 0; i < 300; i++) h = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, h + salt, Utilities.Charset.UTF_8)); return h; }
+function hash_(salt, pass) { let h = salt + pass; const n = String(salt).indexOf("v2") === 0 ? 20 : 300; for (let i = 0; i < n; i++) h = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, h + salt, Utilities.Charset.UTF_8)); return h; }
 
 // ---------- CÀI ĐẶT LẦN ĐẦU ----------
 function setup() {
@@ -40,7 +40,7 @@ function apDungMatKhau() {
   const s = sh_(SH.staff, SC), v = s.getDataRange().getValues(); let n = 0;
   for (let i = 1; i < v.length; i++) { const r = v[i]; if (!r[1] || !r[2]) continue;
     if (!r[0]) s.getRange(i + 1, 1).setValue(Utilities.getUuid());
-    if (r[5] !== "" && r[5] != null) { const salt = Utilities.getUuid(); s.getRange(i + 1, 7).setValue(salt); s.getRange(i + 1, 8).setValue(hash_(salt, String(r[5]))); s.getRange(i + 1, 6).clearContent(); n++; } }
+    if (r[5] !== "" && r[5] != null) { const salt = "v2" + Utilities.getUuid(); s.getRange(i + 1, 7).setValue(salt); s.getRange(i + 1, 8).setValue(hash_(salt, String(r[5]))); s.getRange(i + 1, 6).clearContent(); n++; } }
   try { SpreadsheetApp.getUi().alert("Đã áp dụng mật khẩu cho " + n + " tài khoản. Cột new_pass đã được xóa."); } catch (e) {}
 }
 function saoLuu() {
@@ -134,13 +134,18 @@ function lookup_(code) {
   return { ok: true, d: { code: c.code, created_at: new Date(c.created_at).toISOString(), updated_at: new Date(c.updated_at).toISOString(), group: g ? g.name : "", status: c.status, result: on_(c.published) ? c.result : null } };
 }
 function login_(user, pass) {
+  const t0 = Date.now();
   const cache = CacheService.getScriptCache(), key = "f_" + String(user || "").toLowerCase(), fails = Number(cache.get(key) || 0);
   if (fails >= 5) return { ok: false, msg: "Đăng nhập sai nhiều lần. Vui lòng thử lại sau 15 phút." };
   const s = rows_(SH.staff, SC).find(x => x.id && on_(x.active) && String(x.username).toLowerCase() === String(user || "").trim().toLowerCase() && x.hash && x.hash === hash_(x.salt, String(pass || "")));
   if (!s) { cache.put(key, String(fails + 1), 900); return { ok: false, msg: "Tên đăng nhập hoặc mật khẩu chưa đúng." }; }
+  const t1 = Date.now();
+  if (String(s.salt).indexOf("v2") !== 0) { const salt = "v2" + Utilities.getUuid(); sh_(SH.staff, SC).getRange(s._row, 7, 1, 2).setValues([[salt, hash_(salt, String(pass))]]); } // tự chuyển sang cách kiểm tra nhanh
   cache.remove(key); const tk = Utilities.getUuid() + Utilities.getUuid(); cache.put("t_" + tk, s.id, CFG.TTL);
   const u = { id: s.id, full_name: s.full_name, role: s.role };
-  return Object.assign({ tk, me: { full_name: s.full_name, role: s.role } }, list_(u));
+  const res = Object.assign({ tk, me: { full_name: s.full_name, role: s.role } }, list_(u));
+  console.log("Kiểm tra mật khẩu: " + (t1 - t0) + " ms; tải hồ sơ: " + (Date.now() - t1) + " ms");
+  return res;
 }
 function auth_(tk) { if (!tk) return null; const id = CacheService.getScriptCache().get("t_" + tk); if (!id) return null;
   const s = rows_(SH.staff, SC).find(x => x.id === id && on_(x.active)); return s ? { id: s.id, full_name: s.full_name, role: s.role } : null; }

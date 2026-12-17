@@ -38,21 +38,27 @@ form .btn{width:100%}.er{color:var(--r);font-size:14px;min-height:20px;margin:8p
 footer{text-align:center;color:var(--mu);font-size:12.5px;padding:20px 16px 40px}
 @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}.cd:first-child{grid-column:auto}.hero h1{font-size:30px}}
 @media print{.top,.tabs,.noprint,footer{display:none!important}body{background:#fff}}
-/* giao diện mới theo màu logo */
-:root{--b:#123f8c;--t:#2f7d3a;--y:#eab42f;--red:#c8202f;--bg:#f4f7fc}
-body{font-family:"Be Vietnam Pro",system-ui,sans-serif}.w{max-width:1040px}
-.top{background:#fff;color:var(--b);border-bottom:5px solid var(--y);padding:12px 20px;flex-wrap:wrap}
-.brand{gap:14px}.brand img{width:72px;height:72px}.brand b{font-size:clamp(19px,3.4vw,30px);font-weight:800;line-height:1.2}.brand small{font-size:clamp(12px,1.8vw,15px);color:var(--red);font-weight:600;opacity:1}
-.top nav a{padding:9px 16px;border-radius:99px;border:2px solid var(--b)}.top nav a:last-child{background:var(--b);color:#fff}
-.hero{background:var(--b);text-align:left;padding:34px 20px}.hero>div{max-width:1000px;margin:auto}.hero h1{font-size:clamp(24px,4vw,38px);margin:0 0 8px}.hero p{margin:0;max-width:60ch}
-.hero .go{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.hero .btn{margin:0;display:inline-block}
-.cards{margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.cd,.cd:first-child{grid-column:auto;text-align:left;border-top:0;border-left:6px solid var(--c);box-shadow:none;display:flex;gap:12px;align-items:center}.cd span{font-size:30px}.cd b{font-size:16px}.cd small{display:block;color:var(--mu)}.cd:hover{border-color:var(--c);background:#fbfdff;box-shadow:0 8px 20px #123f8c22}
+/* cổng tiếp nhận */
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif}.w{max-width:1100px}h2,h3{color:var(--b)}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:0;z-index:5;background:#fff;color:var(--b);border-bottom:3px solid var(--y);padding:10px max(16px,calc(50% - 550px));flex-wrap:wrap}
+.brand img{width:58px;height:58px}.brand b{font-size:clamp(16px,2.6vw,23px);font-weight:800}.brand small{font-size:12px;color:var(--t);font-weight:600;opacity:1}
+.top nav{flex-wrap:wrap;align-items:center}.top nav .send{background:var(--b);color:#fff;padding:9px 16px;border-radius:8px}
+.hero{background:var(--b);color:#fff;text-align:left;padding:48px 16px 90px;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:36px 36px}
+.hg{max-width:1068px;margin:auto;display:grid;gap:28px;align-items:center}.hero h1{font-size:clamp(27px,4.6vw,44px);margin:0;line-height:1.2}.hero h1 span{display:block;color:var(--y);font-size:.62em;margin-top:6px}
+.hg img,.hg>svg{width:100%;max-height:300px;object-fit:cover;border-radius:12px}.go{display:flex;gap:12px;flex-wrap:wrap}.go .btn{margin:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.up{margin-top:-56px}
+.tile{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:20px;box-shadow:0 8px 24px #102c4914;display:block;transition:.2s}.tile:hover{transform:translateY(-3px);border-color:var(--t)}.tile .i{color:var(--t);width:36px;height:36px}.tile b{display:block;color:var(--b);margin:10px 0 4px}.tile small{color:var(--mu)}
+.note{display:flex;gap:14px;border-radius:12px;padding:18px;background:#e9f4f3;border:1px solid #bfdedc}.note.u{background:#fbf5e8;border-color:var(--y)}.note p{margin:4px 0 0}
+details{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
+.card{border-radius:12px}form h3{border-bottom:2px solid var(--y);padding-bottom:6px;margin:22px 0 0}input:focus,select:focus,textarea:focus{border-color:var(--t);outline:3px solid #168c8833}
 .otp{display:flex;gap:8px}.otp .btn{width:auto;white-space:nowrap}
-footer{background:#0c2a60;color:#dbe6fb;margin-top:30px;padding:22px 16px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--y)}
+footer{background:var(--b);color:#dbe6f3;margin-top:40px;padding:30px 16px;line-height:1.9}
+@media(min-width:820px){.hg{grid-template-columns:1.25fr 1fr}}@media(prefers-reduced-motion:reduce){.tile{transition:none}}
 </style></head><body>
 <div id="app"></div><div id="md" hidden></div>
 <script src="config.js"></script>
+<script src="giao-dien.js"></script>
 <script>
 const C=window.CONFIG||{},sb=C.api?1:null;let TK="";try{TK=sessionStorage.getItem("tk")||""}catch(x){}
 const api=async(a,d={})=>{try{const r=await fetch(C.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a,tk:TK,...d})});return await r.json()}catch(e){return {ok:false}}};
@@ -68,35 +74,42 @@ const gname=id=>(groups.find(g=>g.id===id)||{}).name||"",sname=id=>(staff.find(s
 const tags=c=>(c.alert?'<span class="tg r">Khẩn</span>':"")+(over(c)?'<span class="tg o">Quá hạn</span>':"");
 const bars=m=>{const k=Object.entries(m).sort((a,b)=>b[1]-a[1]),x=Math.max(1,...k.map(v=>v[1]));return k.length?k.map(([a,b])=>`<div class="br"><span>${E(a)}</span><i style="width:${b/x*100}%"></i><b>${b}</b></div>`).join(""):'<p class="mu">Chưa có dữ liệu</p>'};
 const cnt=(l,f)=>l.reduce((m,c)=>{const v=f(c);m[v]=(m[v]||0)+1;return m},{});
-const bar=()=>`<header class="top"><a href="#home" class="brand"><img src="logo.jpg" alt="Logo trường"><span><b>KÊNH TIẾP NHẬN VÀ PHẢN HỒI THÔNG TIN</b><small>Trường TH&amp;THCS Vĩnh Gia 2, An Giang</small></span></a><nav><a href="#home">Người gửi ý kiến</a><a href="#staff">Quản trị</a></nav></header>`;
-const foot=()=>`<footer>Thông tin được bảo mật và chỉ dùng để xử lý phản hồi. Kênh này không thay thế kênh khẩn cấp: nếu có nguy hiểm tức thời, hãy báo ngay cho giáo viên hoặc người lớn gần nhất.<br><br><b>© 2026 TH&amp;THCS VĨNH GIA 2. All rights reserved</b></footer>`;
+const U=window.UI;for(const k in U.colors)document.documentElement.style.setProperty("--"+k,U.colors[k]);
+const P={shield:"M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4",msg:"M4 4h16v13H9l-5 4z",users:"M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 010 7M18 14c2.500 1 4 3.500 4 7",cap:"M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5",home:"M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6",school:"M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M12 5V2h4",file:"M6 2h9l5 5v15H6zM9 14l2 2 4-4",head:"M4 14v-2a8 8 0 0116 0v2M4 13h3v7H4zM17 13h3v7h-3z",clip:"M9 3h6v4H9zM9 5H5v17h14V5h-4M9 12h6M9 16h6",check:"M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6"};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.msg}"/></svg>`;
+const bar=()=>`<header class="top"><a href="#home" class="brand"><img src="${U.logo}" alt="Logo trường"><span><b>${E(U.school)}</b><small>${E(U.label)}</small></span></a><nav><a href="#home">Trang chủ</a><a href="#info">Quy trình</a><a href="#track">Tra cứu</a><a href="#staff">Quản trị</a><a class="send" href="#send-phananh">Gửi thông tin</a></nav></header>`;
+const notes=()=>`<div class="grid"><div class="note">${ic("shield")}<div><b>THÔNG TIN BẢO MẬT</b><p>Thông tin do người gửi cung cấp được bảo mật và chỉ sử dụng phục vụ công tác tiếp nhận, xác minh, xử lý phản ánh, kiến nghị theo quy định.</p></div></div><div class="note u">${ic("head")}<div><b>LƯU Ý VỀ THÔNG TIN KHẨN CẤP</b><p>Kênh này không thay thế các phương thức thông tin khẩn cấp. Đối với các vụ việc có nguy cơ gây mất an toàn hoặc cần được can thiệp ngay, đề nghị liên hệ trực tiếp Ban Giám hiệu, giáo viên phụ trách hoặc cơ quan chức năng có thẩm quyền để được hỗ trợ kịp thời.</p></div></div></div>`;
+const foot=()=>`<footer><div class="w"><b>${E(U.school)}</b><br>${E(U.label)}<br><i>“Lắng nghe – Tiếp nhận – Đồng hành – Giải quyết.”</i><br>Thông tin được bảo mật và chỉ sử dụng phục vụ công tác tiếp nhận, xử lý phản hồi theo quy định.<br><small>© 2026 TRƯỜNG TH&amp;THCS VĨNH GIA 2. ALL RIGHTS RESERVED.</small></div></footer>`;
 async function sendOtp(em,msg,btn){const v=$(em).value.trim();if(!/^\S+@\S+\.\S+$/.test(v))return $(msg).textContent="Vui lòng nhập email hợp lệ.";btn.disabled=true;$(msg).textContent="Đang gửi mã...";const r=await api("otp",{email:v});$(msg).textContent=r.ok?"Đã gửi mã đến email. Mã có hiệu lực 10 phút (xem cả mục thư rác).":r.msg||"Chưa gửi được mã.";setTimeout(()=>btn.disabled=false,r.ok?60000:3000)}
 
 async function go(){const h=location.hash.slice(1)||"home";scrollTo(0,0);
  if(!sb){app.innerHTML=bar()+'<main class="w"><div class="card">Chưa kết nối cơ sở dữ liệu. Hãy điền địa chỉ và khóa trong file config.js.</div></main>';return}
  if(!groups.length)groups=(await api("groups")).groups||[];
- if(h.startsWith("send"))return send(h.split("-")[1]||"phananh");
+ if(h.startsWith("send")){const [,k,a]=h.split("-");send(k||"phananh");if(a){$("#aud").value=AUD[a];$("#aud").onchange()}return}
  ({track,info,staff:staffApp,staffApp}[h]||home)()}
 addEventListener("hashchange",go);
 
-function home(){app.innerHTML=bar()+`<section class="hero"><div><h1>Mỗi ý kiến đều được lắng nghe</h1><p>Dành cho học sinh, cha mẹ học sinh, viên chức, người lao động và người dân. Lắng nghe, tiếp nhận, đồng hành, giải quyết.</p><div class="go"><a class="btn y" href="#send-phananh">Gửi ý kiến ngay</a><a class="btn g" href="#track">Tra cứu kết quả</a></div></div></section>
-<main class="w"><div class="cards">${[["send-phananh","📣","Phản ánh, kiến nghị","Vấn đề cần nhà trường giải quyết","#c8202f"],["send-gopy","💡","Góp ý, đề xuất","Sáng kiến xây dựng nhà trường","#eab42f"],["send-hotro","🤝","Đăng ký hỗ trợ","Học tập, tâm lý, hoàn cảnh","#2f7d3a"],["send-khen","🌟","Khen ngợi, biểu dương","Người tốt, việc tốt","#eab42f"],["send-hoidap","❓","Hỏi đáp thông tin","Lịch, thủ tục, chính sách","#123f8c"],["track","🔎","Theo dõi phản hồi","Bằng mã hoặc email","#123f8c"],["info","📘","Quy trình xử lý","Các bước và thời hạn","#2f7d3a"]].map(([h,i,t,m,c])=>`<a class="cd" style="--c:${c}" href="#${h}"><span>${i}</span><div><b>${t}</b><small>${m}</small></div></a>`).join("")}</div>
-<div class="card"><h3 style="margin-top:0">Nguyên tắc tiếp nhận</h3><ul><li>Tôn trọng mọi ý kiến đóng góp.</li><li>Bảo mật thông tin cá nhân.</li><li>Tiếp nhận và xử lý đúng trách nhiệm, không phân biệt đối tượng.</li><li>Phản hồi kết quả trong thời gian phù hợp.</li></ul></div></main>`+foot()}
+function home(){const tile=(h,i,t,m)=>`<a class="tile" href="#${h}">${ic(i)}<b>${E(t)}</b><small>${E(m)}</small></a>`;
+app.innerHTML=bar()+`<section class="hero"><div class="hg"><div><h1>${E(U.title)}<span>${E(U.school)}</span></h1><p><b>“${E(U.slogan)}”</b></p><p>${E(U.desc)}</p><div class="go"><a class="btn y" href="#send-phananh">Gửi thông tin</a><a class="btn g" href="#track">Tra cứu mã tiếp nhận</a></div></div>${U.heroImage?`<img src="${U.heroImage}" alt="Trường">`:`<svg viewBox="0 0 400 260" aria-hidden="true" fill="none" stroke="#D9B66F" stroke-width="3"><path stroke="#168C88" d="M40 60L120 30 200 50 290 25 365 75M40 60L90 140M365 75L310 140"/><path d="M70 230h260M100 230V140l100-60 100 60v90M175 230v-55h50v55M125 160h25v25h-25zM250 160h25v25h-25zM200 80V50h30v18h-30"/><g fill="#168C88" stroke="#fff"><circle cx="40" cy="60" r="11"/><circle cx="120" cy="30" r="7"/><circle cx="290" cy="25" r="8"/><circle cx="365" cy="75" r="11"/></g></svg>`}</div></section>
+<main class="w"><div class="grid up">${U.people.filter(x=>!x.hidden).map(([i,t,m,a])=>tile("send-phananh-"+a,i,t,m)).join("")}</div>
+<h2>Nội dung tiếp nhận</h2><div class="grid">${U.topics.filter(x=>!x.hidden).map(([i,t,m,k])=>tile("send-"+k,i,t,m)).join("")}</div>
+${U.show.steps?`<h2>Các bước thực hiện</h2><div class="grid">${[["msg","1. Gửi thông tin","Điền biểu mẫu, nhận mã tiếp nhận"],["users","2. Phân công","Nhà trường phân loại, giao người phụ trách"],["file","3. Xác minh, xử lý","Cập nhật trạng thái theo tiến độ"],["check","4. Phản hồi","Công bố kết quả cho người gửi"]].map(([i,t,m])=>`<div class="tile">${ic(i)}<b>${t}</b><small>${m}</small></div>`).join("")}</div>`:""}
+<h2>Bảo mật và lưu ý</h2>${notes()}${U.show.faq?`<h2>Câu hỏi thường gặp</h2>${U.faq.map(([q,a])=>`<details><summary>${E(q)}</summary><p>${E(a)}</p></details>`).join("")}`:""}</main>`+foot()}
 
 function info(){app.innerHTML=bar()+`<main class="w"><h2>Quy trình xử lý thông tin</h2><div class="card"><ol><li>Gửi thông tin, nhận mã tiếp nhận.</li><li>Hệ thống lưu dữ liệu, quản trị viên kiểm tra và phân loại.</li><li>Lãnh đạo phân công người phụ trách, đặt thời hạn.</li><li>Người phụ trách xác minh, xử lý, cập nhật tiến độ.</li><li>Lãnh đạo xem xét, phê duyệt kết quả.</li><li>Kết quả được cập nhật cho người gửi qua mã tra cứu.</li><li>Lưu trữ hồ sơ, thống kê.</li></ol></div>
 <h3>Nhóm nội dung và thời hạn xử lý dự kiến</h3><div class="card">${AUD.map(a=>{const l=groups.filter(g=>g.audience===a);return l.length?`<p><b>${a}</b><br>${l.map(g=>`${E(g.name)} (${g.sla_days} ngày)`).join("; ")}</p>`:""}).join("")}<p class="mu">Nội dung liên quan an toàn, bạo lực học đường được xử lý ưu tiên.</p></div></main>`+foot()}
 
 const b64=bl=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(bl)});
 const shrink=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.72)};i.onerror=no;i.src=u});
-function send(kind){app.innerHTML=bar()+`<main class="w"><h2>${KIND[kind]||KIND.phananh}</h2><form id="f" class="card"><label>Bạn là</label><select id="aud">${AUD.map(a=>`<option>${a}</option>`).join("")}</select>
+function send(kind){app.innerHTML=bar()+`<main class="w"><h2>${KIND[kind]||KIND.phananh}</h2><form id="f" class="card"><h3>1. Người gửi</h3><label>Bạn là</label><select id="aud">${AUD.map(a=>`<option>${a}</option>`).join("")}</select>
 <label class="sw"><input type="checkbox" id="an" checked>Gửi ẩn danh (vẫn nhận mã để tra cứu kết quả)</label>
 <div id="who" hidden><label>Họ và tên</label><input id="nm" maxlength="100"><label>Số điện thoại</label><input id="ph" inputmode="tel" maxlength="20"><label>Lớp hoặc bộ phận công tác</label><input id="un" maxlength="100"></div>
 <label>Email nhận xác nhận và kết quả (không bắt buộc)</label><div class="otp"><input id="em" type="email"><button type="button" class="btn s" id="gm">Gửi mã OTP</button></div><input id="ot" inputmode="numeric" maxlength="6" placeholder="Nhập mã OTP 6 số" style="margin-top:8px"><p class="mu" id="om">Khi gửi ẩn danh, cán bộ xử lý không nhìn thấy email của bạn.</p>
-<label>Nhóm nội dung</label><select id="grp"></select><label>Tiêu đề</label><input id="ti" maxlength="200"><label>Nội dung chi tiết</label><textarea id="co" rows="6" maxlength="5000"></textarea>
+<h3>2. Nội dung</h3><label>Nhóm nội dung</label><select id="grp"></select><label>Tiêu đề</label><input id="ti" maxlength="200"><label>Nội dung chi tiết</label><textarea id="co" rows="6" maxlength="5000"></textarea>
 <label>Địa điểm hoặc thời gian (nếu có)</label><input id="pt" maxlength="200"><label>Mức độ cần hỗ trợ</label><select id="lv"><option>Bình thường</option><option>Cần sớm</option><option>Khẩn cấp</option></select>
-<label>Hình ảnh đính kèm (nếu có, tối đa 3 ảnh)</label><input id="im" type="file" accept="image/*" multiple>
+<h3>3. Minh chứng và xác nhận</h3><label>Hình ảnh đính kèm (nếu có, tối đa 3 ảnh)</label><input id="im" type="file" accept="image/*" multiple>
 <input id="hp" class="hp" tabindex="-1" autocomplete="off"><label class="sw" style="margin-top:16px"><input type="checkbox" id="ok">Tôi chịu trách nhiệm về nội dung cung cấp và đồng ý với nguyên tắc tiếp nhận, xử lý thông tin của nhà trường.</label>
-<p class="er" id="er"></p><button class="btn">GỬI THÔNG TIN</button></form></main>`+foot();
+<p class="er" id="er"></p><button class="btn">GỬI THÔNG TIN</button></form>${notes()}</main>`+foot();
  const fill=()=>$("#grp").innerHTML=groups.filter(g=>g.audience===$("#aud").value||g.audience==="Chung").map(g=>`<option value="${g.id}">${E(g.name)}</option>`).join("");
  fill();$("#aud").onchange=fill;$("#gm").onclick=()=>sendOtp("#em","#om",$("#gm"));$("#an").onchange=()=>$("#who").hidden=$("#an").checked;
  $("#f").onsubmit=async e=>{e.preventDefault();const er=$("#er"),b=$("#f .btn"),an=$("#an").checked;
@@ -104,12 +117,13 @@ function send(kind){app.innerHTML=bar()+`<main class="w"><h2>${KIND[kind]||KIND.
   if(!an&&!$("#ph").value.trim()&&!$("#em").value.trim())return er.textContent="Vui lòng nhập số điện thoại hoặc email, hoặc chọn gửi ẩn danh.";
   if($("#em").value.trim()&&!/^\d{6}$/.test($("#ot").value.trim()))return er.textContent="Vui lòng lấy và nhập mã OTP, hoặc để trống ô email.";
   if(!$("#ok").checked)return er.textContent="Vui lòng tích vào ô cam kết.";
+  if(!confirm("Gửi thông tin này đến nhà trường?"))return;
   b.disabled=true;b.textContent="Đang gửi...";er.textContent="";
   let imgs=[];const fs=[...$("#im").files].slice(0,3);
   if(fs.length){er.textContent="Đang xử lý hình ảnh...";try{for(const f of fs)imgs.push(await b64(await shrink(f)))}catch(x){er.textContent="Không đọc được hình ảnh. Hãy thử ảnh khác hoặc gửi không kèm ảnh.";b.disabled=false;b.textContent="GỬI THÔNG TIN";return}er.textContent=""}
   const rs=await api("submit",{p:{images:imgs,kind:KIND[kind]||KIND.phananh,audience:$("#aud").value,anonymous:an,name:$("#nm").value,phone:$("#ph").value,email:$("#em").value.trim(),otp:$("#ot").value.trim(),unit:$("#un").value,group_id:$("#grp").value,title:$("#ti").value.trim(),content:$("#co").value.trim(),place_time:$("#pt").value,level:$("#lv").value,hp:$("#hp").value}}),data=rs.code;
-  if(!rs.ok){er.textContent=rs.msg||"Chưa gửi được, vui lòng thử lại sau.";b.disabled=false;b.textContent="GỬI THÔNG TIN";return}
-  app.innerHTML=bar()+`<main class="w"><div class="card"><h2 style="margin-top:0">✅ Đã gửi thông tin thành công</h2><p>Hãy lưu mã tiếp nhận để theo dõi kết quả:</p><div class="code">${E(data)}</div><button class="btn y s" id="cp">Sao chép mã</button> <a class="btn s" href="#track" style="display:inline-block">Theo dõi tiến độ</a><p class="mu">Vào mục “Theo dõi”, nhập mã này để xem tình trạng xử lý và kết quả phản hồi.</p></div></main>`+foot();
+  if(!rs.ok){er.textContent=rs.msg||"Chưa gửi được. Vui lòng kiểm tra kết nối mạng rồi thử lại.";b.disabled=false;b.textContent="GỬI THÔNG TIN";return}
+  app.innerHTML=bar()+`<main class="w"><div class="card"><h2 style="margin-top:0">Đã gửi thông tin thành công</h2><p>Hãy lưu mã tiếp nhận để theo dõi kết quả:</p><div class="code">${E(data)}</div><button class="btn y s" id="cp">Sao chép mã</button> <a class="btn s" href="#track" style="display:inline-block">Theo dõi tiến độ</a><p class="mu">Vào mục “Theo dõi”, nhập mã này để xem tình trạng xử lý và kết quả phản hồi.</p></div></main>`+foot();
   $("#cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(data);$("#cp").textContent="Đã sao chép"}}}
 
 function track(){app.innerHTML=bar()+`<main class="w"><h2>Theo dõi phản hồi</h2><form id="t" class="card"><label>Mã tiếp nhận</label><input id="c" placeholder="PH-2026-0001-AB12C" autocapitalize="characters"><button class="btn">TRA CỨU</button></form><div id="rs"></div><form id="me" class="card"><label>Hoặc xem tất cả phản hồi đã gửi bằng email</label><div class="otp"><input id="te" type="email"><button type="button" class="btn s" id="tg">Gửi mã OTP</button></div><input id="to2" inputmode="numeric" maxlength="6" placeholder="Nhập mã OTP 6 số" style="margin-top:8px"><p class="mu" id="tm"></p><button class="btn">XEM PHẢN HỒI CỦA TÔI</button></form></main>`+foot();
